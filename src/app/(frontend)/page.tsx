@@ -149,8 +149,8 @@ export default async function HomePage({ searchParams }: Props) {
           <Link href="/projetos">Ver todos os projetos →</Link>
         </Button>
       </section>
-      <Services services={profile.services} />
-      <Process steps={profile.process} />
+      <Services phone={profile.links?.whatsapp} name={profile.name} />
+      <Process />
       <Testimonials testimonials={profile.testimonials} />
       <Offer whatsapp={whatsappUrl(profile.links?.whatsapp, diagnosticMessage(profile.name))} />
       <Faq />

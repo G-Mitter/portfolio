@@ -18,9 +18,17 @@ export const metadata: Metadata = {
   alternates: { canonical: '/projetos' },
 }
 
-// Casos que falam com o cliente. Cada texto é um pedaço do título do projeto no /admin
-// (o que é só estudo, curso ou site pessoal fica de fora e aparece em /portfolio, para recrutadores).
-const CLIENT_CASES = ['fotos e cadastro', 'escala 5x2', 'carga dos caixas', 'conciliador', 'supplyflow', 'metas por loja', 'pdf', 'bi de fechamento']
+// Casos que falam com o cliente, agrupados por serviço. Cada texto é um pedaço do título do projeto no /admin
+// (Not Chicken e WinCorretor ficam só em /portfolio, para recrutadores). `id` é o destino do link "Ver exemplos" da home.
+const GROUPS = [
+  {
+    id: 'automacoes',
+    title: 'Automações',
+    matches: ['fotos e cadastro', 'escala 5x2', 'carga dos caixas', 'conciliador', 'supplyflow', 'metas por loja', 'pdf', 'bi de fechamento'],
+  },
+  { id: 'sites', title: 'Criação de sites', matches: ['portfólio'] },
+  { id: 'suporte', title: 'Suporte técnico', matches: ['portal de ti'] },
+]
 
 /** /projetos: catálogo para clientes. Resultado à vista em cada caso e o diagnóstico grátis no topo e no fim. */
 export default async function ProjetosPage() {
@@ -36,7 +44,10 @@ export default async function ProjetosPage() {
     }),
   ])
 
-  const cases = projects.docs.filter((p) => CLIENT_CASES.some((match) => p.title.toLowerCase().includes(match)))
+  const groups = GROUPS.map((group) => ({
+    ...group,
+    cases: projects.docs.filter((p) => group.matches.some((match) => p.title.toLowerCase().includes(match))),
+  })).filter((group) => group.cases.length > 0)
   const diagnostic = whatsappUrl(profile.links?.whatsapp, diagnosticMessage(profile.name))
   const whatsapp = whatsappUrl(profile.links?.whatsapp, contactMessage(profile.name))
 
@@ -51,11 +62,16 @@ export default async function ProjetosPage() {
           </a>
         </Button>
       </section>
-      <div className="grid cat-grid">
-        {cases.map((project) => (
-          <ProjectCard key={project.id} project={project} catalog />
-        ))}
-      </div>
+      {groups.map((group) => (
+        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-titulo`}>
+          <h2 id={`${group.id}-titulo`} className="group-title">{group.title}</h2>
+          <div className="grid cat-grid">
+            {group.cases.map((project) => (
+              <ProjectCard key={project.id} project={project} catalog />
+            ))}
+          </div>
+        </section>
+      ))}
       <ContactSection whatsapp={whatsapp} phone={formatPhone(profile.links?.whatsapp)} email={profile.links?.email} />
       {diagnostic && <WhatsAppFloat href={diagnostic} />}
     </>

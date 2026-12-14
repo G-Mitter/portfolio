@@ -52,3 +52,9 @@ export function formatPhone(phone: string | null | undefined): string | null {
   if (digits.length !== 10 && digits.length !== 11) return null
   return `(${digits.slice(0, 2)}) ${digits.slice(2, -4)}-${digits.slice(-4)}`
 }
+
+/** Mensagem do botão de um serviço: já diz o que a pessoa quer. */
+export function serviceMessage(name: string, service: string): string {
+  const firstName = name.split(' ')[0]
+  return `Olá, ${firstName}! Vi o seu site e quero saber mais sobre ${service}.`
+}
