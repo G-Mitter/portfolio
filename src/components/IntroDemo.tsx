@@ -20,7 +20,7 @@ const SLIDES = [
     foot: '5 auditorias em uma execução',
   },
   {
-    tag: 'Cadastro automatizado',
+    tag: 'Cadastro',
     title: 'Cadastro de produtos',
     rows: [
       ['Camiseta básica azul', 'Foto e descrição prontas', 'publicado'],
@@ -30,7 +30,7 @@ const SLIDES = [
     foot: 'Um lote de produtos em minutos',
   },
   {
-    tag: 'RPA',
+    tag: 'Caixas',
     title: 'Robô de carga dos caixas',
     rows: [
       ['Caixa 101', 'Produtos novos enviados', 'ok'],
@@ -40,7 +40,7 @@ const SLIDES = [
     foot: 'Uma manhã por dia economizada',
   },
   {
-    tag: 'Análise de dados',
+    tag: 'Vendas',
     title: 'Painel de vendas',
     rows: [
       ['Maior queda da semana', 'Filial 09', '−12%'],
@@ -50,7 +50,7 @@ const SLIDES = [
     foot: 'Os números sem montar planilha',
   },
   {
-    tag: 'Programação',
+    tag: 'Sob medida',
     title: 'Sistema sob medida',
     rows: [
       ['Cadastro de clientes', 'Sistema web', 'no ar'],

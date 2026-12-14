@@ -6,7 +6,7 @@ import { ContactSection } from '@/components/ContactSection'
 import { ProjectCard } from '@/components/ProjectCard'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 import { Button } from '@/components/ui/button'
-import { contactMessage, diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
+import { contactMessage, diagnosticMessage, formatPhone, whatsappUrl } from '@/lib/whatsapp'
 
 // Busca os dados a cada visita: o que muda no /admin aparece na hora.
 export const dynamic = 'force-dynamic'
@@ -56,7 +56,7 @@ export default async function ProjetosPage() {
           <ProjectCard key={project.id} project={project} catalog />
         ))}
       </div>
-      <ContactSection whatsapp={whatsapp} email={profile.links?.email} />
+      <ContactSection whatsapp={whatsapp} phone={formatPhone(profile.links?.whatsapp)} email={profile.links?.email} />
       {diagnostic && <WhatsAppFloat href={diagnostic} />}
     </>
   )

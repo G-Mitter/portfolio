@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { contactMessage, whatsappUrl } from '@/lib/whatsapp'
+import { contactMessage, formatPhone, projectMessage, whatsappUrl } from '@/lib/whatsapp'
 
 // Teste de unidade: garante que qualquer jeito de digitar o número gera o mesmo link.
 describe('whatsappUrl', () => {
@@ -25,5 +25,17 @@ describe('whatsappUrl', () => {
 
   it('monta a mensagem pronta com o primeiro nome', () => {
     expect(contactMessage('Guilherme Mitter')).toMatch(/^Olá, Guilherme! Acessei seu site/)
+  })
+})
+
+describe('projectMessage e formatPhone', () => {
+  it('cita o projeto na mensagem', () => {
+    expect(projectMessage('Guilherme Mitter', 'Escala 5x2')).toContain('"Escala 5x2"')
+  })
+
+  it('escreve o número com DDD, com ou sem o 55, e devolve null se incompleto', () => {
+    expect(formatPhone('31995100074')).toBe('(31) 99510-0074')
+    expect(formatPhone('+55 31 99510-0074')).toBe('(31) 99510-0074')
+    expect(formatPhone('99999')).toBeNull()
   })
 })
