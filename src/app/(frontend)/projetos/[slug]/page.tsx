@@ -13,8 +13,10 @@ import { TechBadge } from '@/components/TechBadge'
 import { PostCover } from '@/components/PostCover'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { isRecruiterOnly, RECRUITER_ONLY_SLUGS } from '@/lib/audience'
 import { STATUS_LABELS } from '@/lib/labels'
 import { siteUrl } from '@/lib/siteUrl'
+import { projectMessage, whatsappUrl } from '@/lib/whatsapp'
 
 export const dynamic = 'force-dynamic'
 
@@ -81,16 +83,25 @@ export default async function ProjectPage({ params }: Props) {
   const demoTall = typeof project.demoVideoTall === 'object' ? project.demoVideoTall?.url : null
 
   // Links internos: outros projetos no fim da página mantêm o visitante (e o Google) navegando pelo site.
+  // Numa página de cliente, os outros também são de cliente (os de estudo ficam em /carreira).
+  const recruiterOnly = isRecruiterOnly(slug)
   const payload = await getPayload({ config })
-  const others = await payload.find({
-    collection: 'projects',
-    where: { slug: { not_equals: slug } },
-    sort: ['-pinned', '_order'],
-    limit: 3,
-    depth: 0,
-    overrideAccess: false,
-    select: { title: true, slug: true },
-  })
+  const [others, profile] = await Promise.all([
+    payload.find({
+      collection: 'projects',
+      where: recruiterOnly
+        ? { slug: { not_equals: slug } }
+        : { slug: { not_in: [slug, ...RECRUITER_ONLY_SLUGS] } },
+      sort: ['-pinned', '_order'],
+      limit: 3,
+      depth: 0,
+      overrideAccess: false,
+      select: { title: true, slug: true, result: true },
+    }),
+    payload.findGlobal({ slug: 'profile', depth: 0 }),
+  ])
+  // O botão do WhatsApp já diz qual projeto a pessoa viu; sem número no /admin, vai para o formulário.
+  const whatsapp = whatsappUrl(profile.links?.whatsapp, projectMessage(profile.name, project.title))
 
   // Dados estruturados do projeto (schema.org), lidos pelo Google.
   const schema = {
@@ -132,6 +143,23 @@ export default async function ProjectPage({ params }: Props) {
                 <div className="result">{project.result}</div>
               </div>
             )}
+            {/* Chamada logo depois do resultado (o momento de maior interesse), ainda na primeira tela. */}
+            {!recruiterOnly && (
+              <div className="similar">
+                <b>Quer algo parecido na sua empresa?</b>
+                {whatsapp ? (
+                  <Button asChild variant="whatsapp">
+                    <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                      Pedir diagnóstico grátis no WhatsApp
+                    </a>
+                  </Button>
+                ) : (
+                  <Button asChild variant="default">
+                    <Link href={`/?projeto=${project.slug}#contato`}>Vamos conversar</Link>
+                  </Button>
+                )}
+              </div>
+            )}
             {project.description && (
               <div>
                 <div className="label">Sobre o projeto</div>
@@ -140,21 +168,17 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               </div>
             )}
-            <div>
-              <div className="label">Tecnologias</div>
-              <div className="chips">
-                {project.stack.map((tech) => (
-                  <TechBadge key={tech} name={tech} />
-                ))}
-              </div>
-            </div>
-            {/* Chamada para quem gostou do projeto: leva ao formulário já sabendo de onde veio. */}
-            <div className="similar">
-              <b>Quer algo parecido na sua empresa?</b>
-              <Button asChild variant="default">
-                <Link href={`/?projeto=${project.slug}#contato`}>Vamos conversar</Link>
-              </Button>
-            </div>
+            {/* Tecnologias recolhidas: interessam ao recrutador, para o cliente são jargão. */}
+            {project.stack.length > 0 && (
+              <details className="tech-details">
+                <summary>Tecnologias usadas</summary>
+                <div className="chips">
+                  {project.stack.map((tech) => (
+                    <TechBadge key={tech} name={tech} />
+                  ))}
+                </div>
+              </details>
+            )}
           </div>
           <div className="links">
             {project.links?.repository ? (
@@ -164,7 +188,7 @@ export default async function ProjectPage({ params }: Props) {
                 </a>
               </Button>
             ) : (
-              <Badge>Projeto interno</Badge>
+              <Badge>Em uso numa empresa real (telas internas)</Badge>
             )}
             {project.links?.demo && (
               <Button asChild variant="default">
@@ -193,6 +217,7 @@ export default async function ProjectPage({ params }: Props) {
             {others.docs.map((other) => (
               <li key={other.slug}>
                 <Link href={`/projetos/${other.slug}`}>{other.title}</Link>
+                {other.result && <span className="more-res">{other.result}</span>}
               </li>
             ))}
           </ul>

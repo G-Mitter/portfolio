@@ -12,20 +12,18 @@ type Props = {
   projectCount: number
 }
 
-export function ProfileHeader({ profile, projectCount }: Props) {
-  const resume = typeof profile.links?.resume === 'object' ? profile.links.resume : null
-  const email = profile.links?.email
-  const instagram = instagramUrl(profile.links?.instagram)
-  const whatsapp = whatsappUrl(profile.links?.whatsapp, contactMessage(profile.name))
+/** Para quem o Guilherme trabalha: substitui o cargo ("Desenvolvedor de...") no topo do catálogo do cliente. */
+const OFFER = 'Automação de processos para redes de lojas, contabilidades, distribuidoras e clínicas'
 
-  // Links secundários (recrutador e redes): ficam numa linha discreta abaixo da bio,
-  // para os dois botões de contato serem o que mais chama atenção no topo.
-  const links = [
-    { label: 'LinkedIn', href: profile.links?.linkedin },
-    { label: 'GitHub', href: profile.links?.github },
-    { label: 'Instagram', href: instagram },
-    { label: 'Currículo (PDF)', href: resume?.url },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href))
+/**
+ * Topo do /portfolio, o catálogo para o cliente: a promessa (h1), para quem é, os números,
+ * um único botão principal (diagnóstico grátis no WhatsApp) e o Instagram.
+ * LinkedIn, GitHub, currículo e e-mail ficam na página /carreira (para recrutadores).
+ */
+export function ProfileHeader({ profile, projectCount }: Props) {
+  const instagram = instagramUrl(profile.links?.instagram)
+  const handle = instagram?.match(/instagram\.com\/([^/?#]+)/)?.[1]
+  const whatsapp = whatsappUrl(profile.links?.whatsapp, contactMessage(profile.name))
 
   return (
     <header className="profile">
@@ -44,7 +42,7 @@ export function ProfileHeader({ profile, projectCount }: Props) {
         <div className="p-head">
           {/* Nome e selo "Disponível" juntos; o selo liga e desliga no /admin. */}
           <div className="p-id">
-            <h1 className="handle">{profile.handle ?? profile.name}</h1>
+            <p className="handle">{profile.handle ?? profile.name}</p>
             {profile.available && (
               <Badge asChild variant="available" className="available">
                 <Link href="/#contato">
@@ -55,24 +53,14 @@ export function ProfileHeader({ profile, projectCount }: Props) {
             )}
           </div>
         </div>
-        {/* A bio é a promessa para o cliente, por isso vem primeiro e em destaque. */}
-        {profile.bio && <p className="headline">{profile.bio}</p>}
+        {/* A promessa é o título da página: é o que o cliente (e o Google) precisa ler primeiro. */}
+        <h1 className="headline">{profile.bio || OFFER}</h1>
         <p className="bio">
-          {/* O nome já está no título acima; aqui só profissão e cidade, sem repetir. */}
-          {profile.role && <span className="job">{profile.role}</span>}
+          <span className="job">{OFFER}</span>
           {profile.location && (
             <>
-              {profile.role && <br />}
-              <span className="loc">{profile.location}</span>
-            </>
-          )}
-          {/* O e-mail aparece escrito por extenso para quem quiser copiar. */}
-          {email && (
-            <>
               <br />
-              <a className="contact" href={`mailto:${email}`}>
-                {email}
-              </a>
+              <span className="loc">{profile.location}</span>
             </>
           )}
         </p>
@@ -86,27 +74,29 @@ export function ProfileHeader({ profile, projectCount }: Props) {
             </li>
           ))}
         </ul>
-        {/* Os dois botões de contato ficam juntos: no celular viram uma linha inteira. */}
+        {/* Um botão principal só: o diagnóstico grátis. "Como funciona" fica como segunda opção. */}
         <div className="p-actions">
-          {/* Botão principal: leva ao formulário da página inicial. */}
-          <Button asChild variant="default">
-            <Link href="/#contato">Falar sobre meu projeto</Link>
-          </Button>
-          {whatsapp && (
+          {whatsapp ? (
             <Button asChild variant="whatsapp">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                WhatsApp
+                Quero meu diagnóstico grátis
               </a>
             </Button>
+          ) : (
+            <Button asChild variant="default">
+              <Link href="/#contato">Quero meu diagnóstico grátis</Link>
+            </Button>
           )}
+          <Button asChild>
+            <Link href="/#processo-titulo">Como funciona</Link>
+          </Button>
         </div>
-        {links.length > 0 && (
+        <p className="intro-note">Sem compromisso. Preço fechado antes de começar.</p>
+        {instagram && (
           <p className="p-links">
-            {links.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label}
-              </a>
-            ))}
+            <a href={instagram} target="_blank" rel="noopener noreferrer">
+              Veja os bastidores no Instagram{handle ? ` @${handle}` : ''}
+            </a>
           </p>
         )}
       </div>

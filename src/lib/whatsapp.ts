@@ -22,10 +22,27 @@ export function whatsappUrl(phone: string | null | undefined, message?: string):
 
 /**
  * Mensagem que já vem escrita quando o visitante abre o WhatsApp pelo site.
- * Fala do problema do cliente (um processo manual), não só "vi seu portfólio",
- * para a conversa já começar pelo que importa.
+ * Já pede o diagnóstico grátis (a oferta do site) e deixa o espaço para o processo,
+ * para a conversa começar pelo que importa.
  */
 export function contactMessage(name: string): string {
   const firstName = name.split(' ')[0]
-  return `Olá, ${firstName}! Acessei seu site e tenho um processo manual na minha empresa que gostaria de automatizar. Podemos conversar?`
+  return `Olá, ${firstName}! Vi o seu site e quero o diagnóstico grátis de 30 min. O processo manual que quero automatizar é: `
+}
+
+/** Mensagem do botão da página de um projeto: já diz qual projeto a pessoa viu. */
+export function projectMessage(name: string, project: string): string {
+  const firstName = name.split(' ')[0]
+  return `Olá, ${firstName}! Vi o projeto "${project}" no seu site e quero algo parecido na minha empresa. Podemos fazer o diagnóstico grátis?`
+}
+
+/**
+ * Número escrito por extenso para quem não usa o WhatsApp no computador ou prefere ligar:
+ * "31995100074" ou "+55 31 99510-0074" viram "(31) 99510-0074". Número incompleto devolve null.
+ */
+export function formatPhone(phone: string | null | undefined): string | null {
+  let digits = (phone ?? '').replace(/\D/g, '')
+  if (digits.length === 12 || digits.length === 13) digits = digits.slice(2)
+  if (digits.length !== 10 && digits.length !== 11) return null
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, -4)}-${digits.slice(-4)}`
 }

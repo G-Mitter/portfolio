@@ -17,7 +17,7 @@ import { Testimonials } from '@/components/Testimonials'
 import { Button } from '@/components/ui/button'
 import { instagramUrl } from '@/lib/instagram'
 import { siteUrl } from '@/lib/siteUrl'
-import { contactMessage, whatsappUrl } from '@/lib/whatsapp'
+import { contactMessage, formatPhone, whatsappUrl } from '@/lib/whatsapp'
 
 // Busca os dados a cada visita: o que você muda no /admin aparece na hora.
 export const dynamic = 'force-dynamic'
@@ -157,6 +157,7 @@ export default async function HomePage({ searchParams }: Props) {
       <About />
       <ContactSection
         whatsapp={whatsapp}
+        phone={formatPhone(profile.links?.whatsapp)}
         email={profile.links?.email}
         source={typeof projeto === 'string' ? projeto : undefined}
       />

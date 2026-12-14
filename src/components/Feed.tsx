@@ -9,6 +9,7 @@
 import { useState } from 'react'
 
 import type { Project } from '@/payload-types'
+import type { Audience } from '@/lib/audience'
 import { CATEGORY_LABELS } from '@/lib/labels'
 import { ProjectCard } from './ProjectCard'
 
@@ -22,7 +23,15 @@ const FILTERS: { value: Filter; label: string }[] = [
   })),
 ]
 
-export function Feed({ projects }: { projects: Project[] }) {
+export function Feed({
+  projects,
+  audience = 'client',
+  title = 'Projetos',
+}: {
+  projects: Project[]
+  audience?: Audience
+  title?: string
+}) {
   const [filter, setFilter] = useState<Filter>('all')
   // As capas só ganham o fade depois do primeiro clique em um filtro (não na abertura da página).
   const [swapped, setSwapped] = useState(false)
@@ -34,10 +43,16 @@ export function Feed({ projects }: { projects: Project[] }) {
     (project) => filter === 'all' || project.category === filter,
   )
 
+  // Só mostra o filtro de categorias que têm projeto (um filtro que dá em lista vazia frustra).
+  const filters = FILTERS.filter(
+    (item) => item.value === 'all' || projects.some((project) => project.category === item.value),
+  )
+
   return (
     <>
+      <h2 className="feed-title" id="projetos-titulo">{title}</h2>
       <nav className="highlights" aria-label="Filtrar projetos">
-        {FILTERS.map((item) => (
+        {filters.map((item) => (
           <button
             key={item.value}
             className="hl"
@@ -51,12 +66,16 @@ export function Feed({ projects }: { projects: Project[] }) {
             {item.label}
           </button>
         ))}
+        {/* Diz quantos sobraram depois do filtro; o leitor de tela anuncia a mudança. */}
+        <span className="hl-count" aria-live="polite">
+          {visible.length} {visible.length === 1 ? 'projeto' : 'projetos'}
+        </span>
       </nav>
 
       <div className={swapped ? 'grid swap' : 'grid'} key={filter}>
         {visible.length === 0 && <p className="empty">Nenhum projeto nesta categoria ainda.</p>}
         {visible.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+          <ProjectCard key={project.id} project={project} audience={audience} />
         ))}
       </div>
     </>

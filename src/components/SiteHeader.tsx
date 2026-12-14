@@ -28,7 +28,7 @@ export async function SiteHeader() {
   return (
     <header className="site-header">
       <div className="sh-bar">
-        <Link href="/" className="sh-logo" aria-label="Gui Mitter, página inicial">
+        <Link href="/" className="sh-logo" aria-label="Guilherme Mitter - Automações, página inicial">
           <Image src="/marca/logo-escuro.png" alt="" width={202} height={40} priority />
         </Link>
         <nav className="sh-nav" aria-label="Principal">

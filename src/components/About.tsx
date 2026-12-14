@@ -23,8 +23,8 @@ export function About() {
         </p>
         <dl className="about-stats">
           <div><dt>1 manhã por dia</dt><dd>economizada com um robô</dd></div>
-          <div><dt>23 lojas</dt><dd>atendidas no dia a dia</dd></div>
-          <div><dt>R$ 120 mil por mês</dt><dd>de faturamento digital implantado</dd></div>
+          <div><dt>23 lojas</dt><dd>da rede onde trabalho usando os robôs</dd></div>
+          <div><dt>5 auditorias</dt><dd>de caixa em uma execução do Conciliador</dd></div>
         </dl>
       </div>
     </section>

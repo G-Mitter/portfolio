@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Badge } from '@/components/ui/badge'
@@ -9,7 +10,8 @@ import type { Profile } from '@/payload-types'
 /**
  * Topo da página inicial: quem é, o que resolve e uma única ação (agendar o diagnóstico).
  * Faixa escura de ponta a ponta: texto à esquerda e, à direita, um exemplo do que o robô entrega
- * (carrossel de exemplos, dados fictícios). A foto do Guilherme fica na seção "Quem faz", mais abaixo.
+ * (carrossel de exemplos, dados fictícios). Uma foto pequena ao lado do nome mostra desde o início quem atende;
+ * a foto grande fica na seção "Quem faz", mais abaixo.
  * O selo "Disponível" fica no canto superior direito. No celular, o exemplo vem depois do texto.
  */
 export function Intro({ profile, projectCount }: { profile: Profile; projectCount: number }) {
@@ -27,10 +29,12 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
       )}
       <div className="intro-text">
         <p className="intro-name">
+          <Image className="intro-avatar" src="/guilherme-recorte.png" alt="" width={44} height={44} priority />
           {profile.name} · {profile.role}
           {profile.location && <span className="loc"> · {profile.location}</span>}
         </p>
-        {profile.bio && <p className="lead">{profile.bio}</p>}
+        {/* A promessa é o título da página (h1): é o que o Google e o leitor de tela anunciam primeiro. */}
+        <h1 className="lead">{profile.bio || profile.name}</h1>
         {profile.support && <p className="support">{profile.support}</p>}
         {/* Números que provam o trabalho, os mesmos do topo do portfólio. */}
         <ul className="stats">
@@ -49,7 +53,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
           {whatsapp ? (
             <Button asChild size="lg" variant="whatsapp">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                Agendar diagnóstico grátis de 30 min
+                Pedir diagnóstico grátis no WhatsApp
               </a>
             </Button>
           ) : (
@@ -64,8 +68,6 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
         <p className="intro-note">Sem compromisso. Preço fechado antes de começar.</p>
       </div>
       <IntroDemo />
-      {/* O nome segue como <h1> para leitores de tela e buscadores, mas só aparece na linha acima da frase. */}
-      <h1 className="sr-only">{profile.name}</h1>
     </header>
   )
 }
