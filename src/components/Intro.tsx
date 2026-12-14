@@ -58,7 +58,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
             </Button>
           )}
           <Button asChild size="lg" className="border-primary">
-            <Link href="/portfolio">Ver meus projetos</Link>
+            <Link href="/projetos">Ver meus projetos</Link>
           </Button>
         </div>
         <p className="intro-note">Sem compromisso. Preço fechado antes de começar.</p>
