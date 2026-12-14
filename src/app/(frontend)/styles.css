@@ -161,6 +161,10 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 .card-body h3 { margin: 0; font-family: var(--display); font-size: 20px; line-height: 1.15; letter-spacing: -0.01em; }
 .card-body h3 a { color: inherit; text-decoration: none; }
 .card-sum { margin: 0; color: color-mix(in srgb, var(--fg) 80%, var(--bg)); font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card-result { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 700; line-height: 1.25; }
+.grid.cat-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.catalog-head h1 { margin: 0 0 12px; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(34px, 5vw, 60px); line-height: 1; text-wrap: balance; }
+.catalog-head p { margin: 0 0 24px; max-width: 60ch; color: var(--muted); font-size: 17px; }
 .card-go { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; }
 .card-go:hover, .card-body h3 a:hover { text-decoration: underline; }
 .empty { grid-column: 1 / -1; color: var(--muted); text-align: center; padding: 40px 0; }
