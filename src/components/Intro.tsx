@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { Badge } from '@/components/ui/badge'
@@ -27,6 +28,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
       )}
       <div className="intro-text">
         <p className="intro-name">
+          <Image className="intro-avatar" src="/guilherme-recorte.png" alt="" width={44} height={44} priority />
           {profile.name} · {profile.role}
           {profile.location && <span className="loc"> · {profile.location}</span>}
         </p>

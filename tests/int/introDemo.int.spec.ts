@@ -30,13 +30,13 @@ describe('IntroDemo (carrossel do topo)', () => {
     const { container } = render(createElement(IntroDemo))
     expect(activeTag(container)).toBe('Conciliação')
     fireEvent.click(screen.getByLabelText('Próximo exemplo'))
-    expect(activeTag(container)).toBe('Cadastro automatizado')
+    expect(activeTag(container)).toBe('Cadastro')
   })
 
   it('volta pela seta do teclado e dá a volta no começo', () => {
     const { container } = render(createElement(IntroDemo))
     fireEvent.keyDown(container.querySelector('.intro-demo')!, { key: 'ArrowLeft' })
-    expect(activeTag(container)).toBe('Programação')
+    expect(activeTag(container)).toBe('Sob medida')
   })
 
   it('arrastar para a esquerda passa para o próximo; arrastar pouco não faz nada', () => {
@@ -51,7 +51,7 @@ describe('IntroDemo (carrossel do topo)', () => {
       pointer(box, 'pointerDown', 200)
       pointer(box, 'pointerUp', 100)
     })
-    expect(activeTag(container)).toBe('Cadastro automatizado')
+    expect(activeTag(container)).toBe('Cadastro')
     act(() => {
       pointer(box, 'pointerDown', 100)
       pointer(box, 'pointerUp', 200)
