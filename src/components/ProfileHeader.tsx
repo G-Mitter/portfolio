@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { instagramUrl } from '@/lib/instagram'
-import { contactMessage, whatsappUrl } from '@/lib/whatsapp'
 import type { Profile } from '@/payload-types'
 
 type Props = {
@@ -16,15 +15,12 @@ export function ProfileHeader({ profile, projectCount }: Props) {
   const resume = typeof profile.links?.resume === 'object' ? profile.links.resume : null
   const email = profile.links?.email
   const instagram = instagramUrl(profile.links?.instagram)
-  const whatsapp = whatsappUrl(profile.links?.whatsapp, contactMessage(profile.name))
 
-  // Links secundários (recrutador e redes): ficam numa linha discreta abaixo da bio,
-  // para os dois botões de contato serem o que mais chama atenção no topo.
+  // /portfolio é a página do recrutador: currículo e LinkedIn em destaque, o resto numa linha discreta.
+  // O cliente tem a própria página (/projetos), com o diagnóstico grátis.
   const links = [
-    { label: 'LinkedIn', href: profile.links?.linkedin },
     { label: 'GitHub', href: profile.links?.github },
     { label: 'Instagram', href: instagram },
-    { label: 'Currículo (PDF)', href: resume?.url },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href))
 
   return (
@@ -55,7 +51,6 @@ export function ProfileHeader({ profile, projectCount }: Props) {
             )}
           </div>
         </div>
-        {/* A bio é a promessa para o cliente, por isso vem primeiro e em destaque. */}
         {profile.bio && <p className="headline">{profile.bio}</p>}
         <p className="bio">
           {/* O nome já está no título acima; aqui só profissão e cidade, sem repetir. */}
@@ -86,29 +81,30 @@ export function ProfileHeader({ profile, projectCount }: Props) {
             </li>
           ))}
         </ul>
-        {/* Os dois botões de contato ficam juntos: no celular viram uma linha inteira. */}
         <div className="p-actions">
-          {/* Botão principal: leva ao formulário da página inicial. */}
-          <Button asChild variant="default">
-            <Link href="/#contato">Falar sobre meu projeto</Link>
-          </Button>
-          {whatsapp && (
-            <Button asChild variant="whatsapp">
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                WhatsApp
+          {resume?.url && (
+            <Button asChild variant="default">
+              <a href={resume.url} target="_blank" rel="noopener noreferrer">
+                Currículo (PDF)
+              </a>
+            </Button>
+          )}
+          {profile.links?.linkedin && (
+            <Button asChild variant="outline">
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
               </a>
             </Button>
           )}
         </div>
-        {links.length > 0 && (
-          <p className="p-links">
-            {links.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
-                {link.label}
-              </a>
-            ))}
-          </p>
-        )}
+        <p className="p-links">
+          {links.map((link) => (
+            <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
+          <Link href="/projetos">Quer contratar uma automação? Veja os projetos →</Link>
+        </p>
       </div>
     </header>
   )
