@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+import { instagramUrl } from '@/lib/instagram'
+import { whatsappUrl } from '@/lib/whatsapp'
 
 /**
  * Rodapé do site em três áreas: marca, navegação e contato.
@@ -15,7 +17,10 @@ export async function Footer() {
     .catch(() => null)
 
   const email = profile?.links?.email
+  const phone = profile?.links?.whatsapp
   const social = [
+    { label: 'WhatsApp', href: whatsappUrl(phone) },
+    { label: 'Instagram @guimitter', href: instagramUrl(profile?.links?.instagram) },
     { label: 'LinkedIn', href: profile?.links?.linkedin },
     { label: 'GitHub', href: profile?.links?.github },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href))
@@ -49,6 +54,7 @@ export async function Footer() {
                 <a href={`mailto:${email}`}>{email}</a>
               </li>
             )}
+            {phone && <li>{phone}</li>}
             {social.map((link) => (
               <li key={link.label}>
                 <a href={link.href} target="_blank" rel="noopener noreferrer">

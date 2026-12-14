@@ -499,7 +499,7 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 .band-dark { color-scheme: dark; --bg: #141a28; --surface: #1c2438; --line: #2a3550; --fg: #f4f6fb; --muted: #9aa5bd; --accent: #6d9bff; --done: #4fcf9a; }
 .band-light { color-scheme: light; --bg: #f4f6fb; --surface: #ffffff; --line: #dde3ef; --fg: #141a28; --muted: #5b667d; --accent: #2f5fd6; --done: #117a52; }
 /* A última faixa encosta no rodapé (cancela o respiro de baixo do .wrap). */
-.contact-cta.band { margin-bottom: -64px; }
+.contact-cta.band:last-child { margin-bottom: -64px; }
 /* Frase que se revela ao rolar: cada palavra tem o seu ritmo pelo número --i. */
 .statement { margin: 0; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(30px, 4.8vw, 56px); line-height: 1.08; text-wrap: balance; }
 @supports (animation-timeline: view()) {

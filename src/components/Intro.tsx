@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { IntroDemo } from '@/components/IntroDemo'
-import { contactMessage, whatsappUrl } from '@/lib/whatsapp'
+import { diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
 import type { Profile } from '@/payload-types'
 
 /**
@@ -13,7 +13,7 @@ import type { Profile } from '@/payload-types'
  * O selo "Disponível" fica no canto superior direito. No celular, o exemplo vem depois do texto.
  */
 export function Intro({ profile, projectCount }: { profile: Profile; projectCount: number }) {
-  const whatsapp = whatsappUrl(profile.links?.whatsapp, contactMessage(profile.name))
+  const whatsapp = whatsappUrl(profile.links?.whatsapp, diagnosticMessage(profile.name))
 
   return (
     <header className="intro">
@@ -30,7 +30,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
           {profile.name} · {profile.role}
           {profile.location && <span className="loc"> · {profile.location}</span>}
         </p>
-        {profile.bio && <p className="lead">{profile.bio}</p>}
+        {profile.bio && <h1 className="lead">{profile.bio}</h1>}
         {profile.support && <p className="support">{profile.support}</p>}
         {/* Números que provam o trabalho, os mesmos do topo do portfólio. */}
         <ul className="stats">
@@ -49,7 +49,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
           {whatsapp ? (
             <Button asChild size="lg" variant="whatsapp">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                Agendar diagnóstico grátis de 30 min
+                Pedir diagnóstico grátis no WhatsApp
               </a>
             </Button>
           ) : (
@@ -64,8 +64,6 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
         <p className="intro-note">Sem compromisso. Preço fechado antes de começar.</p>
       </div>
       <IntroDemo />
-      {/* O nome segue como <h1> para leitores de tela e buscadores, mas só aparece na linha acima da frase. */}
-      <h1 className="sr-only">{profile.name}</h1>
     </header>
   )
 }

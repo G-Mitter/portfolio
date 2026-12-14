@@ -17,7 +17,7 @@ import { Testimonials } from '@/components/Testimonials'
 import { Button } from '@/components/ui/button'
 import { instagramUrl } from '@/lib/instagram'
 import { siteUrl } from '@/lib/siteUrl'
-import { contactMessage, whatsappUrl } from '@/lib/whatsapp'
+import { contactMessage, diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
 
 // Busca os dados a cada visita: o que você muda no /admin aparece na hora.
 export const dynamic = 'force-dynamic'
@@ -152,7 +152,7 @@ export default async function HomePage({ searchParams }: Props) {
       <Services services={profile.services} />
       <Process steps={profile.process} />
       <Testimonials testimonials={profile.testimonials} />
-      <Offer whatsapp={whatsapp} />
+      <Offer whatsapp={whatsappUrl(profile.links?.whatsapp, diagnosticMessage(profile.name))} />
       <Faq />
       <About />
       <ContactSection

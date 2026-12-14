@@ -29,3 +29,9 @@ export function contactMessage(name: string): string {
   const firstName = name.split(' ')[0]
   return `Olá, ${firstName}! Acessei seu site e tenho um processo manual na minha empresa que gostaria de automatizar. Podemos conversar?`
 }
+
+/** Mensagem do botão "Pedir diagnóstico grátis": já pede o diagnóstico e deixa o cliente só completar o processo. */
+export function diagnosticMessage(name: string): string {
+  const firstName = name.split(' ')[0]
+  return `Olá, ${firstName}! Quero o diagnóstico grátis de 30 min. O processo manual que quero automatizar é: `
+}
