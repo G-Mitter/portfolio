@@ -11,18 +11,18 @@ const SWIPE_PX = 40 // quanto precisa arrastar na horizontal para contar como "p
 
 /**
  * "Veja os robôs trabalhando": um vídeo por vez, em carrossel.
- * - Cada vídeo toca uma vez até o fim e então passa para o próximo (o ativo é o único que toca).
- * - Pausa ao passar o mouse, ao focar um controle ou no botão "Pausar": aí o vídeo fica em loop.
+ * - Cada vídeo toca uma vez até o fim e então passa para o próximo; depois do último volta ao primeiro,
+ *   sem parar (o ativo é o único que toca). Passar o mouse por cima não trava a troca: quem está assistindo
+ *   vê o vídeo inteiro e o próximo começa sozinho.
+ * - O botão "Pausar" segura o vídeo atual (ele fica em loop até "Retomar").
  * - Troca também arrastando (dedo ou mouse), pelas setas na tela e pelas setas do teclado.
  * - Quem pediu "reduzir movimento" não tem troca automática nem vídeo tocando sozinho (só os controles).
  */
 export function DemoCarousel({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0)
-  const [hover, setHover] = useState(false)
   const [paused, setPaused] = useState(false)
   const still = useMedia('(prefers-reduced-motion: reduce)') !== false // null (servidor) também começa parado
   const startX = useRef<number | null>(null)
-  const holding = hover || paused
 
   const go = (step: number) => setIndex((i) => (i + step + slides.length) % slides.length)
 
@@ -32,10 +32,6 @@ export function DemoCarousel({ slides }: { slides: Slide[] }) {
       role="group"
       aria-roledescription="carrossel"
       aria-label="Demonstrações dos robôs (dados fictícios)"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setHover(true)}
-      onBlur={() => setHover(false)}
       onPointerDown={(e) => { startX.current = e.clientX }}
       onPointerUp={(e) => {
         if (startX.current === null) return
@@ -58,7 +54,7 @@ export function DemoCarousel({ slides }: { slides: Slide[] }) {
               tall={slide.tall}
               label={slide.label}
               active={i === index}
-              loop={holding || still}
+              loop={paused || still}
               onEnded={() => { if (i === index) go(1) }}
             />
             <figcaption>
