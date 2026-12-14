@@ -28,7 +28,7 @@ export function Offer({ whatsapp }: { whatsapp: string | null }) {
       {/* Sem número no /admin, o botão leva ao formulário de contato. */}
       <Button asChild size="lg" variant={whatsapp ? 'whatsapp' : 'default'}>
         <a href={whatsapp ?? '#contato'} {...(whatsapp && { target: '_blank', rel: 'noopener noreferrer' })}>
-          Agendar diagnóstico grátis
+          Pedir diagnóstico grátis no WhatsApp
         </a>
       </Button>
     </section>
