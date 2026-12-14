@@ -9,7 +9,7 @@ import { PostTile } from './PostTile'
 /**
  * Cartão de projeto do feed: capa, o resultado (o que o cliente quer saber, sempre à vista),
  * nome, resumo e a ação, tudo dentro do mesmo contorno.
- * As tecnologias só aparecem para o recrutador (/carreira): para o cliente são jargão.
+ * As tecnologias só aparecem para o recrutador (/portfolio): para o cliente são jargão.
  */
 export function ProjectCard({ project, audience = 'client' }: { project: Project; audience?: Audience }) {
   return (

@@ -84,7 +84,7 @@ export function LikeButton({ slug, initialLiked, initialCount }: Props) {
             <Link href={`/?projeto=${slug}#contato`}>Falar sobre meu projeto</Link>
           </Button>
           <Button asChild size="lg">
-            <Link href="/portfolio">Ver mais projetos</Link>
+            <Link href="/projetos">Ver mais projetos</Link>
           </Button>
         </div>
         <form method="dialog">

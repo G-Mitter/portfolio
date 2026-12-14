@@ -16,9 +16,9 @@ type Props = {
 const OFFER = 'Automação de processos para redes de lojas, contabilidades, distribuidoras e clínicas'
 
 /**
- * Topo do /portfolio, o catálogo para o cliente: a promessa (h1), para quem é, os números,
+ * Topo do /projetos, o catálogo para o cliente: a promessa (h1), para quem é, os números,
  * um único botão principal (diagnóstico grátis no WhatsApp) e o Instagram.
- * LinkedIn, GitHub, currículo e e-mail ficam na página /carreira (para recrutadores).
+ * LinkedIn, GitHub, currículo e e-mail ficam no /portfolio (para recrutadores).
  */
 export function ProfileHeader({ profile, projectCount }: Props) {
   const instagram = instagramUrl(profile.links?.instagram)

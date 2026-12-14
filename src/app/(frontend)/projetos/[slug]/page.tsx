@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: Props) {
   const demoTall = typeof project.demoVideoTall === 'object' ? project.demoVideoTall?.url : null
 
   // Links internos: outros projetos no fim da página mantêm o visitante (e o Google) navegando pelo site.
-  // Numa página de cliente, os outros também são de cliente (os de estudo ficam em /carreira).
+  // Numa página de cliente, os outros também são de cliente (os de estudo ficam no /portfolio, para recrutadores).
   const recruiterOnly = isRecruiterOnly(slug)
   const payload = await getPayload({ config })
   const [others, profile] = await Promise.all([
@@ -122,8 +122,9 @@ export default async function ProjectPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
-      <Link className="back" href="/portfolio">
-        ← voltar ao portfólio
+      {/* Volta para a lista de que o projeto faz parte: o catálogo do cliente ou o portfólio do recrutador. */}
+      <Link className="back" href={recruiterOnly ? '/portfolio' : '/projetos'}>
+        {recruiterOnly ? '← voltar ao portfólio' : '← voltar aos projetos'}
       </Link>
       <article className="detail">
         <div className="carousel">

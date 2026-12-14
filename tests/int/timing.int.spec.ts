@@ -34,6 +34,7 @@ describe('matchPage', () => {
   it('aceita só as páginas do site', () => {
     expect(matchPage('/')).toEqual({ slug: '' })
     expect(matchPage('/portfolio')).toEqual({ slug: '' })
+    expect(matchPage('/projetos')).toEqual({ slug: '' })
     expect(matchPage('/projetos/supply-flow')).toEqual({ slug: 'supply-flow' })
     expect(matchPage('/admin')).toBeNull()
     expect(matchPage('/projetos/../x')).toBeNull()

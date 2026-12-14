@@ -9,7 +9,7 @@ import { contactMessage, formatPhone, whatsappUrl } from '@/lib/whatsapp'
 /**
  * Rodapé do site em três áreas: marca, navegação e contato.
  * O contato é para o cliente (WhatsApp com o número escrito, Instagram, e-mail);
- * LinkedIn, GitHub e currículo ficam na página /carreira, ligada por "Para recrutadores".
+ * LinkedIn, GitHub e currículo ficam no /portfolio (para recrutadores), ligado por "Para recrutadores".
  * Os dados de contato vêm do Perfil (/admin); o que estiver vazio não aparece.
  * Se o banco falhar, o rodapé ainda mostra marca e navegação em vez de derrubar a página.
  */
@@ -39,9 +39,9 @@ export async function Footer() {
           <h2>Navegação</h2>
           <ul>
             <li><Link href="/">Início</Link></li>
-            <li><Link href="/portfolio">Projetos</Link></li>
+            <li><Link href="/projetos">Projetos</Link></li>
             <li><Link href="/#contato">Contato</Link></li>
-            <li><Link href="/carreira">Para recrutadores</Link></li>
+            <li><Link href="/portfolio">Para recrutadores</Link></li>
           </ul>
         </nav>
         <div>

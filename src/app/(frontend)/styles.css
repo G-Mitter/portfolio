@@ -698,7 +698,7 @@ html { scroll-padding-top: 88px; }
 .ig-follow { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
 @media (min-width: 720px) { .ig-strip ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
-/* Catálogo do cliente (/portfolio) e página do recrutador (/carreira) */
+/* Catálogo do cliente (/projetos) e portfólio do recrutador (/portfolio) */
 .feed-title { margin: 40px 0 0; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; text-wrap: balance; }
 .hl { min-height: 44px; }
 .hl-count { align-self: center; margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; }

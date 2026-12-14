@@ -11,7 +11,7 @@ export default function NotFound() {
       <h1>Página não encontrada</h1>
       <p>O link pode estar errado ou o projeto saiu do ar.</p>
       <Button asChild variant="default">
-        <Link href="/portfolio">Ver os projetos</Link>
+        <Link href="/projetos">Ver os projetos</Link>
       </Button>
     </div>
   )

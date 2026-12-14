@@ -65,7 +65,7 @@ type Props = {
 /**
  * Página inicial (guimitter.com.br): apresentação para clientes.
  * Mostra quem você é, os robôs trabalhando (carrossel com link para cada projeto) e o que você oferece,
- * e termina no formulário de contato. O feed completo fica em /portfolio.
+ * e termina no formulário de contato. O catálogo completo fica em /projetos.
  */
 export default async function HomePage({ searchParams }: Props) {
   const { projeto } = await searchParams
@@ -146,7 +146,7 @@ export default async function HomePage({ searchParams }: Props) {
         <DemoCarousel slides={demoSlides} />
         <small>Demonstrações com dados fictícios.</small>
         <Button asChild>
-          <Link href="/portfolio">Ver todos os {projects.totalDocs} projetos →</Link>
+          <Link href="/projetos">Ver todos os projetos →</Link>
         </Button>
       </section>
       <Services services={profile.services} />

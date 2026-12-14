@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 
 /**
- * Faixa final do catálogo (/portfolio): quem viu os projetos e se reconheceu encontra aqui
+ * Faixa final do catálogo (/projetos): quem viu os projetos e se reconheceu encontra aqui
  * o próximo passo (diagnóstico grátis no WhatsApp), o número escrito e o Instagram.
  * Os 3 passos respondem "e depois que eu chamar, o que acontece?" sem sair da página.
  */

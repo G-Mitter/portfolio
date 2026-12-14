@@ -5,9 +5,9 @@ import { instagramUrl } from '@/lib/instagram'
 import type { Profile } from '@/payload-types'
 
 /**
- * Topo da página /carreira (para recrutadores): nome, cargo, cidade, e-mail escrito por extenso
+ * Topo do /portfolio (para recrutadores): nome, cargo, cidade, e-mail escrito por extenso
  * e os links que o recrutador procura (currículo, LinkedIn, GitHub).
- * Usa as mesmas classes do topo do /portfolio, então o visual é o mesmo.
+ * Usa as mesmas classes do topo do /projetos, então o visual é o mesmo.
  */
 export function CareerHeader({ profile, projectCount }: { profile: Profile; projectCount: number }) {
   const resume = typeof profile.links?.resume === 'object' ? profile.links.resume : null
