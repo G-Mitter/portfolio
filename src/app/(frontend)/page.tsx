@@ -146,7 +146,7 @@ export default async function HomePage({ searchParams }: Props) {
         <DemoCarousel slides={demoSlides} />
         <small>Demonstrações com dados fictícios.</small>
         <Button asChild>
-          <Link href="/portfolio">Ver todos os {projects.totalDocs} projetos →</Link>
+          <Link href="/projetos">Ver todos os projetos →</Link>
         </Button>
       </section>
       <Services services={profile.services} />

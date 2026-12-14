@@ -40,7 +40,7 @@ export async function Footer() {
           <h2>Navegação</h2>
           <ul>
             <li><Link href="/">Início</Link></li>
-            <li><Link href="/portfolio">Projetos</Link></li>
+            <li><Link href="/projetos">Projetos</Link></li>
             <li><Link href="/portfolio#tecnologias-titulo">Tecnologias</Link></li>
             <li><Link href="/#contato">Contato</Link></li>
           </ul>
