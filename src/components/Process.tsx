@@ -1,21 +1,32 @@
-import type { Profile } from '@/payload-types'
+// Os 3 passos ficam aqui no código; as condições (preço fechado, 50%/50%, 30 dias) vêm logo abaixo, em Offer.
+const STEPS = [
+  {
+    title: 'Diagnóstico grátis',
+    description:
+      'Uma conversa online de 30 minutos para entender o processo, quem vai usar e o que já foi tentado. Você sai com o preço fechado.',
+  },
+  {
+    title: 'Protótipo',
+    description: 'Antes de construir tudo, envio um protótipo para você ver funcionando, opinar e pedir mudanças.',
+  },
+  {
+    title: 'Entrega e suporte',
+    description: 'Coloco no ar e treino quem vai usar. Você fala comigo direto, sem intermediários.',
+  },
+]
 
 /**
- * "Como eu trabalho": as etapas de um projeto, cadastradas em /admin > Perfil.
- * Mostra para o cliente o que acontece depois que ele entra em contato,
- * o que tira a insegurança de "e agora, como funciona?".
- * Usa <ol> (lista numerada) porque a ordem importa; o número vem do CSS.
+ * "Como funciona": o que acontece depois que o cliente entra em contato, em 3 passos.
+ * Usa <ol> porque a ordem importa; o número vem do CSS.
  */
-export function Process({ steps }: { steps: Profile['process'] }) {
-  if (!steps?.length) return null
-
+export function Process() {
   return (
     <section className="process band band-dark" aria-labelledby="processo-titulo">
-      <h2 id="processo-titulo">Como eu trabalho</h2>
-      <p>O que acontece depois que você entra em contato.</p>
+      <h2 id="processo-titulo">Como funciona</h2>
+      <p>Do primeiro contato à entrega.</p>
       <ol>
-        {steps.map((step) => (
-          <li key={step.id ?? step.title}>
+        {STEPS.map((step) => (
+          <li key={step.title}>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
           </li>
