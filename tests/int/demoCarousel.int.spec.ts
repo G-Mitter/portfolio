@@ -56,6 +56,16 @@ describe('DemoCarousel (robôs trabalhando)', () => {
     expect(active(container)).toBe('Dois')
   })
 
+  it('com o mouse em cima, continua passando e dá a volta no fim', () => {
+    const { container } = render(createElement(DemoCarousel, { slides }))
+    fireEvent.mouseEnter(container.querySelector('.rc')!)
+    const videos = container.querySelectorAll('video')
+    fireEvent.ended(videos[0])
+    fireEvent.ended(videos[1])
+    fireEvent.ended(videos[2])
+    expect(active(container)).toBe('Um')
+  })
+
   it('arrastar para a esquerda passa para o próximo', () => {
     const { container } = render(createElement(DemoCarousel, { slides }))
     const box = container.querySelector('.rc')!
