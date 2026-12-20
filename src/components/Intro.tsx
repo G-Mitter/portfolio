@@ -39,7 +39,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
             </Button>
           )}
           <div className="intro-who">
-            <Image className="intro-avatar" src="/guilherme-rosto.jpg" alt={profile.name} width={52} height={52} priority />
+            <Image className="intro-avatar" src="/guilherme-rosto.jpg" alt={profile.name} width={52} height={52} priority unoptimized />
             <span>
               <b>Você fala direto comigo</b>
               {firstName}, de BH
