@@ -9,7 +9,6 @@ import { DemoCarousel } from '@/components/DemoCarousel'
 import { Faq } from '@/components/Faq'
 import { InstagramStrip } from '@/components/InstagramStrip'
 import { Intro } from '@/components/Intro'
-import { Offer } from '@/components/Offer'
 import { Process } from '@/components/Process'
 import { Statement } from '@/components/Statement'
 import { Services } from '@/components/Services'
@@ -17,7 +16,7 @@ import { Testimonials } from '@/components/Testimonials'
 import { Button } from '@/components/ui/button'
 import { instagramUrl } from '@/lib/instagram'
 import { siteUrl } from '@/lib/siteUrl'
-import { contactMessage, diagnosticMessage, formatPhone, whatsappUrl } from '@/lib/whatsapp'
+import { diagnosticMessage, formatPhone, projectMessage, whatsappUrl } from '@/lib/whatsapp'
 
 // Busca os dados a cada visita: o que você muda no /admin aparece na hora.
 export const dynamic = 'force-dynamic'
@@ -68,7 +67,7 @@ type Props = {
  * e termina no formulário de contato. O feed completo fica em /portfolio.
  */
 export default async function HomePage({ searchParams }: Props) {
-  const { projeto } = await searchParams
+  const { projeto: projetoParam } = await searchParams
   const payload = await getPayload({ config })
 
   const [profile, projects, igPosts] = await Promise.all([
@@ -91,7 +90,12 @@ export default async function HomePage({ searchParams }: Props) {
     }),
   ])
 
-  const whatsapp = whatsappUrl(profile.links?.whatsapp, contactMessage(profile.name))
+  // Quem veio de "Quer algo parecido?" abre o WhatsApp já falando do projeto que viu (o endereço vira texto: "robo-carga" -> "robo carga").
+  const projeto = typeof projetoParam === 'string' ? projetoParam.replace(/[^a-z0-9-]/gi, '').replace(/-/g, ' ').slice(0, 60) : ''
+  const whatsapp = whatsappUrl(
+    profile.links?.whatsapp,
+    projeto ? projectMessage(profile.name, projeto) : diagnosticMessage(profile.name),
+  )
   // Cada demonstração ganha o link do projeto cujo título tem o `match`; sem projeto, fica sem link.
   const demoSlides = DEMOS.map((demo) => {
     const project = projects.docs.find((p) => p.title.toLowerCase().includes(demo.match))
@@ -141,7 +145,7 @@ export default async function HomePage({ searchParams }: Props) {
       />
       <Intro profile={profile} projectCount={projects.totalDocs} />
       <Statement />
-      <section className="demo band band-dark" aria-labelledby="demo-titulo">
+      <section className="demo band band-light" aria-labelledby="demo-titulo">
         <h2 id="demo-titulo">Veja os robôs trabalhando</h2>
         <DemoCarousel slides={demoSlides} />
         <small>Demonstrações com dados fictícios.</small>
@@ -152,14 +156,12 @@ export default async function HomePage({ searchParams }: Props) {
       <Services phone={profile.links?.whatsapp} name={profile.name} />
       <Process />
       <Testimonials testimonials={profile.testimonials} />
-      <Offer whatsapp={whatsappUrl(profile.links?.whatsapp, diagnosticMessage(profile.name))} />
       <Faq />
       <About />
       <ContactSection
         whatsapp={whatsapp}
         phone={formatPhone(profile.links?.whatsapp)}
         email={profile.links?.email}
-        source={typeof projeto === 'string' ? projeto : undefined}
       />
       <InstagramStrip items={igPosts.docs} profileUrl={instagramUrl(profile.links?.instagram)} />
     </>

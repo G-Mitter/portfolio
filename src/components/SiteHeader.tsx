@@ -1,9 +1,9 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
-import { contactMessage, whatsappUrl } from '@/lib/whatsapp'
+import { LogoMark } from '@/components/LogoMark'
+import { diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
 
 /** Links do cabeçalho. Os #...-titulo são os ids dos títulos de cada seção da home. */
 const LINKS = [
@@ -23,14 +23,14 @@ export async function SiteHeader() {
   const profile = await getPayload({ config })
     .then((payload) => payload.findGlobal({ slug: 'profile', depth: 0 }))
     .catch(() => null)
-  const whatsapp = whatsappUrl(profile?.links?.whatsapp, contactMessage(profile?.name ?? 'Guilherme'))
+  const whatsapp = whatsappUrl(profile?.links?.whatsapp, diagnosticMessage(profile?.name ?? 'Guilherme'))
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-onde="menu">
       <div className="sh-bar">
-        <Link href="/" className="sh-logo" aria-label="Gui Mitter, página inicial">
-          <Image src="/marca/logo-escuro.png" alt="" width={202} height={40} priority />
-        </Link>
+        <span className="sh-logo">
+          <LogoMark href="/" />
+        </span>
         <nav className="sh-nav" aria-label="Principal">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href}>{l.label}</Link>
@@ -41,7 +41,14 @@ export async function SiteHeader() {
           href={whatsapp ?? '/#contato'}
           {...(whatsapp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
-          {whatsapp ? 'WhatsApp' : 'Contato'}
+          {whatsapp ? (
+            <>
+              <span className="long">Pedir diagnóstico grátis</span>
+              <span className="short">Diagnóstico grátis</span>
+            </>
+          ) : (
+            'Contato'
+          )}
         </a>
         <details className="sh-menu">
           <summary>Menu</summary>

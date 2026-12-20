@@ -19,7 +19,7 @@ for (const phrase of HIGHLIGHTS) {
 
 export function Statement() {
   return (
-    <section className="band band-dark statement-band">
+    <section className="band band-white statement-band">
       <p className="statement">
         {WORDS.map((word, i) => (
           <span className={marked.has(i) ? 'w key' : 'w'} style={{ '--i': i } as React.CSSProperties} key={i}>

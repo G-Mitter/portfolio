@@ -1,9 +1,10 @@
-import { Bricolage_Grotesque, JetBrains_Mono, Schibsted_Grotesk } from 'next/font/google'
+import { JetBrains_Mono, Manrope } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import React from 'react'
 
 import { Footer } from '@/components/Footer'
 import { SiteHeader } from '@/components/SiteHeader'
+import { WhatsAppTracker } from '@/components/WhatsAppTracker'
 import { ViewCounter } from '@/components/ViewCounter'
 import { siteUrl } from '@/lib/siteUrl'
 
@@ -16,17 +17,12 @@ import './styles.css'
  * e a página não "pisca" trocando de fonte.
  * Cada fonte vira uma variável CSS (--font-display etc.) usada no styles.css.
  */
-// wdth libera o modo condensado (font-stretch) usado nos títulos grandes do topo.
-const display = Bricolage_Grotesque({
+// Manrope serve para títulos e texto: no styles.css, --display e --body usam a mesma variável (--font-body).
+const body = Manrope({
   subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-display',
-})
-const body = Schibsted_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
   variable: '--font-body',
 })
+// Mono: a marca [guimitter] e as etiquetas.
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
 // O Next usa o endereço completo para links relativos nos metadados, como a
@@ -49,15 +45,15 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
-// Cor da barra do navegador no celular, igual ao fundo escuro da abertura.
-export const viewport: Viewport = { themeColor: '#141a28' }
+// Cor da barra do navegador no celular, igual ao fundo claro do site.
+export const viewport: Viewport = { themeColor: '#f4f6fb' }
 
 // O rodapé lê o Perfil no banco: sem isso o Next tentaria montar páginas estáticas (ex.: 404) já no build.
 export const dynamic = 'force-dynamic'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="pt-BR" className={`${body.variable} ${mono.variable}`}>
       <body>
         {/* Barra fina que enche conforme a página rola (só CSS; ver .read-bar no styles.css). */}
         <div className="read-bar" aria-hidden="true" />
@@ -67,10 +63,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SiteHeader />
         <main className="wrap" id="conteudo">{children}</main>
-        {/* Rodapé sempre escuro (como o topo e o contato). */}
+        {/* Rodapé claro, como o resto do site. */}
         <Footer />
         {/* Conta as visualizações de cada página para mostrar em /admin > Visualizações. */}
         <ViewCounter />
+        <WhatsAppTracker />
       </body>
     </html>
   )

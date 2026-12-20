@@ -1,71 +1,64 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
-import { Badge } from '@/components/ui/badge'
+import { HeroVideos } from '@/components/HeroVideos'
 import { Button } from '@/components/ui/button'
-import { IntroDemo } from '@/components/IntroDemo'
 import { diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
 import type { Profile } from '@/payload-types'
 
 /**
- * Topo da página inicial: quem é, o que resolve e uma única ação (agendar o diagnóstico).
- * Faixa escura de ponta a ponta: texto à esquerda e, à direita, um exemplo do que o robô entrega
- * (carrossel de exemplos, dados fictícios). A foto do Guilherme fica na seção "Quem faz", mais abaixo.
- * O selo "Disponível" fica no canto superior direito. No celular, o exemplo vem depois do texto.
+ * Topo da página inicial: o vídeo "Um dia da loja" (dados fictícios) ocupa a largura toda e o texto fica sobre ele.
+ * O visitante vê, de uma vez: a promessa, o botão do diagnóstico grátis, o rosto de quem atende e os números.
+ * No celular o texto vem primeiro e o vídeo vertical logo abaixo (ver .intro no styles.css).
+ * O título e o texto de apoio ficam aqui no código; o número do WhatsApp e o nome vêm do Perfil (/admin).
  */
 export function Intro({ profile, projectCount }: { profile: Profile; projectCount: number }) {
   const whatsapp = whatsappUrl(profile.links?.whatsapp, diagnosticMessage(profile.name))
+  const firstName = profile.name.split(' ')[0]
 
   return (
-    <header className="intro">
-      {profile.available && (
-        <Badge asChild variant="available" className="available">
-          <a href="#contato">
-            <i aria-hidden="true" />
-            Disponível para projetos
-          </a>
-        </Badge>
-      )}
+    <header className="intro" data-onde="topo">
+      <HeroVideos />
       <div className="intro-text">
-        <p className="intro-name">
-          <Image className="intro-avatar" src="/guilherme-recorte.png" alt="" width={44} height={44} priority />
-          {profile.name} · {profile.role}
-          {profile.location && <span className="loc"> · {profile.location}</span>}
+        <h1 className="lead">
+          Menos trabalho repetido. <em>Mais tempo para vender.</em>
+        </h1>
+        <p className="support">
+          Eu monto robôs que trabalham no lugar da sua equipe: respondem clientes, conferem o caixa e montam relatórios sozinhos. Você não precisa
+          entender de tecnologia.
         </p>
-        {profile.bio && <h1 className="lead">{profile.bio}</h1>}
-        {profile.support && <p className="support">{profile.support}</p>}
-        {/* Números que provam o trabalho, os mesmos do topo do portfólio. */}
-        <ul className="stats">
-          <li>
-            <b>{projectCount}</b> <span>projetos</span>
-          </li>
-          {profile.stats?.map((stat) => (
-            <li key={stat.id ?? stat.label}>
-              <b>{stat.value}</b> <span>{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-        {/* O botão de destaque leva ao contato (WhatsApp, ou o formulário se não houver número):
-            é a ação que a página quer. Ver os projetos fica como segunda opção. */}
-        <div className="p-actions">
+        <div className="intro-cta">
           {whatsapp ? (
-            <Button asChild size="lg" variant="whatsapp">
+            <Button asChild size="lg" variant="whatsapp" className="inline-flex min-h-[54px] items-center rounded-xl px-6 text-[17px] font-extrabold">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                Pedir diagnóstico grátis no WhatsApp
+                Pedir diagnóstico grátis
               </a>
             </Button>
           ) : (
-            <Button asChild size="lg" variant="default">
-              <a href="#contato">Falar sobre meu projeto</a>
+            <Button asChild size="lg" variant="default" className="inline-flex min-h-[54px] items-center rounded-xl px-6 text-[17px] font-extrabold">
+              <a href="#contato">Pedir diagnóstico grátis</a>
             </Button>
           )}
-          <Button asChild size="lg" className="border-primary">
-            <Link href="/projetos">Ver meus projetos</Link>
-          </Button>
+          <div className="intro-who">
+            <Image className="intro-avatar" src="/guilherme-rosto.jpg" alt={profile.name} width={52} height={52} priority />
+            <span>
+              <b>Você fala direto comigo</b>
+              {firstName}, de BH
+            </span>
+          </div>
         </div>
         <p className="intro-note">Sem compromisso. Preço fechado antes de começar.</p>
+        <ul className="stats">
+          <li>
+            <b>1 manhã por dia</b> <span>economizada com um robô</span>
+          </li>
+          <li>
+            <b>23 lojas</b> <span>usam os robôs todo dia</span>
+          </li>
+          <li>
+            <b>{projectCount} projetos</b> <span>entregues e funcionando</span>
+          </li>
+        </ul>
       </div>
-      <IntroDemo />
     </header>
   )
 }
