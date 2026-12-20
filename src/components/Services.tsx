@@ -30,7 +30,7 @@ const SERVICES = [
  */
 export function Services({ phone, name }: { phone: string | null | undefined; name: string }) {
   return (
-    <section className="services band band-dark" aria-labelledby="servicos-titulo">
+    <section className="services band band-white" aria-labelledby="servicos-titulo">
       <h2 id="servicos-titulo">Como posso ajudar</h2>
       <ul>
         {SERVICES.map((service) => {

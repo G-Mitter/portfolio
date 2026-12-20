@@ -6,7 +6,7 @@ import Image from 'next/image'
  */
 export function About() {
   return (
-    <section className="about band band-light" aria-labelledby="quem-titulo">
+    <section className="about band band-white" aria-labelledby="quem-titulo">
       <Image
         className="about-photo"
         src="/guilherme-recorte.png"

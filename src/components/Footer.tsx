@@ -1,8 +1,8 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+import { LogoMark } from '@/components/LogoMark'
 import { instagramUrl } from '@/lib/instagram'
 import { contactMessage, formatPhone, whatsappUrl } from '@/lib/whatsapp'
 
@@ -25,10 +25,10 @@ export async function Footer() {
   const handle = instagram?.match(/instagram\.com\/([^/?#]+)/)?.[1]
 
   return (
-    <footer className="foot band-dark">
+    <footer className="foot" data-onde="rodape">
       <div className="foot-grid">
         <div className="foot-brand">
-          <Image src="/marca/logo-escuro.png" alt="Guilherme Mitter - Automações" width={200} height={40} />
+          <LogoMark label="guimitter, Guilherme Mitter - Automações" />
           <p>
             <b>Guilherme Mitter</b>
             <br />

@@ -21,7 +21,7 @@ const STEPS = [
  */
 export function Process() {
   return (
-    <section className="process band band-dark" aria-labelledby="processo-titulo">
+    <section className="process band band-light" aria-labelledby="processo-titulo">
       <h2 id="processo-titulo">Como funciona</h2>
       <p>Do primeiro contato à entrega.</p>
       <ol>

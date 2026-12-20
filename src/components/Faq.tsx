@@ -33,7 +33,7 @@ const QUESTIONS = [
 
 export function Faq() {
   return (
-    <section className="faq band band-dark" aria-labelledby="faq-titulo">
+    <section className="faq band band-light" aria-labelledby="faq-titulo">
       <h2 id="faq-titulo">Perguntas frequentes</h2>
       {QUESTIONS.map((item) => (
         <details key={item.q}>
