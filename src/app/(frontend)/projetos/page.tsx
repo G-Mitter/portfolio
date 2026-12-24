@@ -24,10 +24,10 @@ const GROUPS = [
   {
     id: 'automacoes',
     title: 'Automações',
-    matches: ['fotos e cadastro', 'escala 5x2', 'carga dos caixas', 'conciliador', 'supplyflow', 'metas por loja', 'pdf', 'bi de fechamento'],
+    matches: ['fotos e cadastro', 'escala 5x2', 'carga dos caixas', 'arquivos da contabilidade', 'conciliador', 'supplyflow', 'metas por loja', 'pdf', 'bi de fechamento', 'agendamento pelo whatsapp'],
   },
   { id: 'sites', title: 'Criação de sites', matches: ['portfólio'] },
-  { id: 'suporte', title: 'Suporte técnico', matches: ['portal de ti'] },
+  { id: 'suporte', title: 'Suporte técnico', matches: ['portal de ti', 'e-mail próprio'] },
 ]
 
 /** /projetos: catálogo para clientes. Resultado à vista em cada caso e o diagnóstico grátis no topo e no fim. */
