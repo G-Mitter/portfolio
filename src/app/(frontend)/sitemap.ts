@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+import { PRODUCTS } from '@/lib/products'
 import { siteUrl } from '@/lib/siteUrl'
 
 // Gerado na hora do pedido: um projeto novo entra no mapa sem precisar republicar.
@@ -24,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl, lastModified: new Date() },
     { url: `${siteUrl}/projetos`, lastModified: new Date() },
     { url: `${siteUrl}/portfolio`, lastModified: new Date() },
+    ...PRODUCTS.map((p) => ({ url: `${siteUrl}/${p.slug}` })),
     ...docs.map((p) => ({ url: `${siteUrl}/projetos/${p.slug}`, lastModified: p.updatedAt })),
   ]
 }

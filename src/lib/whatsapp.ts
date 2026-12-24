@@ -58,3 +58,9 @@ export function serviceMessage(name: string, service: string): string {
   const firstName = name.split(' ')[0]
   return `Olá, ${firstName}! Vi o seu site e quero saber mais sobre ${service}.`
 }
+
+/** Mensagem do botão da página de um produto: pede o diagnóstico e já diz o produto. */
+export function productMessage(name: string, product: string): string {
+  const firstName = name.split(' ')[0]
+  return `Olá, ${firstName}! Vi o ${product} no seu site e quero o diagnóstico grátis de 30 min.`
+}
