@@ -18,12 +18,12 @@ export function About({ origin = 'É de lá que vêm os robôs que você viu aci
       <div className="about-text">
         <h2 id="quem-titulo">Quem vai fazer o seu projeto</h2>
         <p>
-          Sou o Guilherme, de Belo Horizonte. Cuido da tecnologia de uma rede de 23 lojas. {origin} Você fala direto comigo, do diagnóstico até os ajustes.
+          Sou o Guilherme, de Belo Horizonte. Cuido da tecnologia de uma rede de 23 lojas. {origin} Você fala direto comigo, do começo ao fim.
         </p>
         <dl className="about-stats">
           <div><dt>1 manhã por dia</dt><dd>economizada com um robô</dd></div>
           <div><dt>23 lojas</dt><dd>da rede onde trabalho usando os robôs</dd></div>
-          <div><dt>5 auditorias</dt><dd>de caixa em uma execução do Conciliador</dd></div>
+          <div><dt>5 conferências</dt><dd>feitas de uma vez pelo Tira-Teima</dd></div>
         </dl>
       </div>
     </section>
