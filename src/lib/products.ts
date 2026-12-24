@@ -156,7 +156,7 @@ export const PRODUCTS: Product[] = [
       title: 'O que ele não faz',
       text: 'Ele não dá orientação de saúde nem opina sobre tratamento. Essas perguntas vão para a sua equipe. Ele também não inventa horário: a inteligência artificial só conversa, e quem consulta a agenda é o sistema.',
     },
-    about: 'O Já Respondo é novo: você testa a demonstração antes de decidir.',
+    about: 'O Já Respondo é novo: hoje ele roda em uma demonstração, que você testa antes de decidir. A ligação com o WhatsApp da sua clínica é feita e testada na implantação.',
     caseSlug: 'agendamento-pelo-whatsapp',
     faq: [
       { q: 'Funciona com a agenda que a clínica já usa?', a: 'A demonstração funciona com o Google Agenda. Se a sua clínica usa outro sistema, eu verifico no diagnóstico se dá para ligar os dois, antes de fechar qualquer coisa.' },
@@ -219,7 +219,7 @@ export const PRODUCTS: Product[] = [
     faq: [
       { q: 'Por que a venda no cartão não bate com o extrato?', a: 'A operadora desconta a taxa, junta várias vendas em um depósito e paga em outro dia. Se uma venda se perde no meio, fica difícil perceber só olhando o extrato.' },
       { q: 'Quais arquivos eu preciso mandar?', a: 'Os relatórios que você já consegue baixar: vendas do sistema, vendas da maquininha, Pix recebidos e extrato do banco. No diagnóstico, vemos quais você tem.' },
-      { q: 'Funciona com a minha maquininha e o meu sistema?', a: 'Cada um gera um arquivo diferente. Eu olho os seus no diagnóstico e digo se dá para usar, antes de você fechar.' },
+      { q: 'Funciona com a minha maquininha e o meu sistema?', a: 'Hoje o Tira-Teima lê os relatórios de uma só operadora de cartão. Se a sua for outra, ou se o seu sistema gerar um arquivo diferente, é preciso adaptar. Eu olho os seus arquivos no diagnóstico e digo se dá para usar, antes de você fechar.' },
       { q: 'Preciso passar a senha do banco?', a: 'Não. O Tira-Teima trabalha com os arquivos que você baixa.' },
       { q: 'Quanto custa?', a: 'Depende de quantos relatórios entram na conferência. Depois do diagnóstico grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
     ],
