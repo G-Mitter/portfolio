@@ -82,7 +82,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     features: [
-      { title: 'Duas folgas por semana', text: 'Uma delas sempre cai de segunda a sexta.' },
+      { title: 'Duas folgas por semana', text: 'Os dias seguem a preferência da sua loja.' },
       { title: 'Rodízio de domingo', text: 'Ninguém trabalha domingos seguidos demais. O mês anterior também entra na conta.' },
       { title: 'Feriado e férias', text: 'Você marca se a loja abre e quem está fora. A escala já sai com isso.' },
       { title: 'Mudou depois? Ele avisa', text: 'O sistema mostra quais lojas precisam receber a escala de novo.' },
