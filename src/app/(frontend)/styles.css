@@ -305,6 +305,9 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
   .process ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 40px; border-top: 0; }
   .process li { display: block; flex: 0 0 calc((100% - 80px) / 3); border-bottom: 0; border-top: 1px solid var(--line); padding: 24px 0 32px; }
   .process li::before { display: block; margin-bottom: 20px; }
+  /* Quatro passos (páginas de produto): todos na mesma linha. */
+  .process ol:has(li:nth-child(4)) { flex-wrap: nowrap; gap: 0 32px; }
+  .process ol:has(li:nth-child(4)) li { flex: 1 1 0; }
 }
 /* Como começar: as 4 condições em cartões (2 por linha no computador) e o botão embaixo. */
 .faq h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.2vw, 46px); line-height: 1; letter-spacing: -0.025em; margin: 0 0 32px; }

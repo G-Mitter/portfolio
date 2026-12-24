@@ -30,6 +30,8 @@ export type Product = {
   limit: { title: string; text: string }
   /** Troca a frase do "Quem vai fazer" quando o produto ainda não roda na rede de lojas. */
   about?: string
+  /** Primeiro passo da compra: o que a pessoa conta sobre a empresa dela no WhatsApp. */
+  tell: string
   /** Página do projeto em /projetos com a história completa. */
   caseSlug: string
   faq: { q: string; a: string }[]
@@ -44,7 +46,7 @@ export const PRODUCTS: Product[] = [
     short: 'Monta a escala 5x2 de todas as lojas e confere as horas.',
     seoTitle: 'Escala 5x2 para lojas, com as 42 horas conferidas',
     description:
-      'O CincoDois monta a escala 5x2 de todas as suas lojas, confere as 42 horas, respeita feriados e férias e envia para cada loja. Diagnóstico grátis.',
+      'O CincoDois monta a escala 5x2 de todas as suas lojas, confere as 42 horas, respeita feriados e férias e envia para cada loja. Demonstração grátis.',
     h1: 'Monte a escala 5x2 das suas lojas sem planilha',
     lead: 'O CincoDois monta o mês de todas as lojas com um clique, confere as 42 horas e manda a escala de cada loja por e-mail.',
     hero: { src: '/produtos/cincodois-escala.webp', width: 1120, height: 1070, alt: 'Escala de uma semana: cada pessoa folga em um dia diferente e uma está de férias' },
@@ -91,13 +93,14 @@ export const PRODUCTS: Product[] = [
       title: 'Quando você não precisa dele',
       text: 'Se você tem uma loja só e uma equipe pequena, um planejador grátis da internet pode resolver. O CincoDois faz diferença com várias lojas ou muita gente para encaixar. Ele também não substitui o seu contador, que confere a escala com o acordo coletivo da sua categoria.',
     },
+    tell: 'Me chame no WhatsApp e diga quantas lojas e quantas pessoas você tem.',
     caseSlug: 'escala-5x2',
     faq: [
       { q: 'As duas folgas precisam cair no sábado e no domingo?', a: 'Não. A Emenda Constitucional 141 pede dois dias de descanso por semana, um deles de preferência no domingo. Acordos coletivos podem ter regras próprias, então confirme com o seu contador.' },
       { q: 'Como fica a loja que abre todos os dias?', a: 'As pessoas folgam em dias diferentes. O sistema distribui as folgas na semana e faz o rodízio dos domingos.' },
       { q: 'E se alguém faltar ou sair de férias?', a: 'Você registra a ausência e gera a escala de novo. O sistema marca quais lojas precisam receber a versão nova.' },
       { q: 'O que muda quando o limite cair para 40 horas?', a: 'A emenda prevê a queda de 42 para 40 horas um ano depois da primeira mudança, em dezembro de 2027. A conta de horas da escala vai precisar mudar junto, e nós combinamos esse ajuste.' },
-      { q: 'Quanto custa?', a: 'Depende de quantas lojas você tem e das suas regras. Depois do diagnóstico grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
+      { q: 'Quanto custa?', a: 'Depende de quantas lojas você tem e das suas regras. Depois da demonstração grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
     ],
   },
   {
@@ -157,13 +160,14 @@ export const PRODUCTS: Product[] = [
       text: 'Ele não dá orientação de saúde nem opina sobre tratamento. Essas perguntas vão para a sua equipe. Ele também não inventa horário: a inteligência artificial só conversa, e quem consulta a agenda é o sistema.',
     },
     about: 'O Já Respondo é novo: hoje ele roda em uma demonstração, que você testa antes de decidir. A ligação com o WhatsApp da sua clínica é feita e testada na implantação.',
+    tell: 'Me chame no WhatsApp e diga quais serviços a clínica faz e qual agenda ela usa.',
     caseSlug: 'agendamento-pelo-whatsapp',
     faq: [
-      { q: 'Funciona com a agenda que a clínica já usa?', a: 'A demonstração funciona com o Google Agenda. Se a sua clínica usa outro sistema, eu verifico no diagnóstico se dá para ligar os dois, antes de fechar qualquer coisa.' },
+      { q: 'Funciona com a agenda que a clínica já usa?', a: 'A demonstração funciona com o Google Agenda. Se a sua clínica usa outro sistema, eu verifico na nossa conversa se dá para ligar os dois, antes de fechar qualquer coisa.' },
       { q: 'O que acontece quando ele não sabe responder?', a: 'A conversa passa para a sua equipe, que continua dali.' },
-      { q: 'Quais dados do paciente ficam guardados?', a: 'O necessário para marcar a consulta: nome, telefone, serviço e horário. No diagnóstico, combinamos onde isso fica guardado e quem pode ver.' },
+      { q: 'Quais dados do paciente ficam guardados?', a: 'O necessário para marcar a consulta: nome, telefone, serviço e horário. Na nossa conversa, combinamos onde isso fica guardado e quem pode ver.' },
       { q: 'O WhatsApp cobra alguma coisa?', a: 'A Meta, dona do WhatsApp, cobra por mensagem no serviço usado por sistemas. As respostas a quem chamou têm 1.000 mensagens grátis por mês em cada número. Lembretes são cobrados à parte. Eu mostro essa conta antes de você decidir.' },
-      { q: 'Quanto custa?', a: 'Depende da agenda e do que ele vai responder. Depois do diagnóstico grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
+      { q: 'Quanto custa?', a: 'Depende da agenda e do que ele vai responder. Depois da demonstração grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
     ],
   },
   {
@@ -173,7 +177,7 @@ export const PRODUCTS: Product[] = [
     short: 'Compara vendas, cartão, Pix e banco e mostra o que não bateu.',
     seoTitle: 'Conciliação de cartão, Pix e banco para lojas',
     description:
-      'O Tira-Teima compara as vendas com a maquininha, o Pix e o extrato do banco e mostra qual venda não caiu na conta. Peça um diagnóstico grátis.',
+      'O Tira-Teima compara as vendas com a maquininha, o Pix e o extrato do banco e mostra qual venda não caiu na conta. Peça uma demonstração grátis.',
     h1: 'Descubra qual venda não caiu na conta',
     lead: 'O Tira-Teima compara o que a loja vendeu no cartão e no Pix com o que entrou no banco, e mostra o dia e o valor que não bateram.',
     hero: { src: '/produtos/tira-teima-mes.webp', width: 1120, height: 1476, alt: 'Calendário do mês: dias certos em verde e quatro dias com diferença em vermelho' },
@@ -215,13 +219,14 @@ export const PRODUCTS: Product[] = [
       title: 'O que continua com você',
       text: 'O Tira-Teima aponta a diferença e mostra onde ela está. Quem fala com a operadora do cartão ou com o banco para resolver é a sua empresa.',
     },
+    tell: 'Me chame no WhatsApp e diga qual é a sua operadora de cartão, o seu banco e o seu sistema de vendas.',
     caseSlug: 'conciliador',
     faq: [
       { q: 'Por que a venda no cartão não bate com o extrato?', a: 'A operadora desconta a taxa, junta várias vendas em um depósito e paga em outro dia. Se uma venda se perde no meio, fica difícil perceber só olhando o extrato.' },
-      { q: 'Quais arquivos eu preciso mandar?', a: 'Os relatórios que você já consegue baixar: vendas do sistema, vendas da maquininha, Pix recebidos e extrato do banco. No diagnóstico, vemos quais você tem.' },
-      { q: 'Funciona com a minha maquininha e o meu sistema?', a: 'Hoje o Tira-Teima lê os relatórios de uma só operadora de cartão. Se a sua for outra, ou se o seu sistema gerar um arquivo diferente, é preciso adaptar. Eu olho os seus arquivos no diagnóstico e digo se dá para usar, antes de você fechar.' },
+      { q: 'Quais arquivos eu preciso mandar?', a: 'Os relatórios que você já consegue baixar: vendas do sistema, vendas da maquininha, Pix recebidos e extrato do banco. Na nossa conversa, vemos quais você tem.' },
+      { q: 'Funciona com a minha maquininha e o meu sistema?', a: 'Hoje o Tira-Teima lê os relatórios de uma só operadora de cartão. Se a sua for outra, ou se o seu sistema gerar um arquivo diferente, é preciso adaptar. Eu olho os seus arquivos na nossa conversa e digo se dá para usar, antes de você fechar.' },
       { q: 'Preciso passar a senha do banco?', a: 'Não. O Tira-Teima trabalha com os arquivos que você baixa.' },
-      { q: 'Quanto custa?', a: 'Depende de quantos relatórios entram na conferência. Depois do diagnóstico grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
+      { q: 'Quanto custa?', a: 'Depende de quantos relatórios entram na conferência. Depois da demonstração grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
     ],
   },
   {
@@ -231,7 +236,7 @@ export const PRODUCTS: Product[] = [
     short: 'Baixa do sistema os arquivos que a contabilidade pede todo mês.',
     seoTitle: 'Arquivos para a contabilidade baixados sozinhos',
     description:
-      'O Spedito baixa do seu sistema as notas (XML), o ICMS, o SPED e os relatórios de todas as lojas e guarda tudo com o nome certo. Diagnóstico grátis.',
+      'O Spedito baixa do seu sistema as notas (XML), o ICMS, o SPED e os relatórios de todas as lojas e guarda tudo com o nome certo. Demonstração grátis.',
     h1: 'Os arquivos da contabilidade baixados sozinhos, loja por loja',
     lead: 'O Spedito entra no sistema que você já usa, baixa as notas, o ICMS, o SPED e os relatórios de cada loja e guarda tudo na pasta certa.',
     hero: { src: '/produtos/spedito-grade.webp', width: 1120, height: 868, alt: 'Tabela do mês com seis lojas: quase tudo pronto, uma loja sem movimento e um SPED para conferir' },
@@ -277,13 +282,14 @@ export const PRODUCTS: Product[] = [
       title: 'O que continua com a contabilidade',
       text: 'O Spedito busca e organiza os arquivos. Ele não calcula imposto, não corrige nota e não entrega declaração. Isso segue com o seu contador.',
     },
+    tell: 'Me chame no WhatsApp e diga qual sistema você usa e quais arquivos a contabilidade pede.',
     caseSlug: 'robo-dos-arquivos-da-contabilidade',
     faq: [
-      { q: 'Preciso trocar de sistema?', a: 'Não. O robô usa o sistema que a sua empresa já tem. No diagnóstico, eu vejo as telas e digo se dá para automatizar.' },
+      { q: 'Preciso trocar de sistema?', a: 'Não. O robô usa o sistema que a sua empresa já tem. Na nossa conversa, eu vejo as telas e digo se dá para automatizar.' },
       { q: 'Quais arquivos ele baixa?', a: 'Hoje ele baixa as notas em XML, o ICMS, o SPED e os relatórios do mês. A lista é ajustada ao que a sua contabilidade pede.' },
       { q: 'E se um arquivo sair com erro?', a: 'O robô anota a loja e o arquivo, e continua com os outros. No fim, você vê a lista do que precisa conferir.' },
       { q: 'Onde os arquivos ficam?', a: 'Nos computadores da sua empresa ou em um servidor só dela.' },
-      { q: 'Quanto custa?', a: 'Depende do sistema e da quantidade de arquivos. Depois do diagnóstico grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
+      { q: 'Quanto custa?', a: 'Depende do sistema e da quantidade de arquivos. Depois da demonstração grátis você recebe um preço fechado. Metade é paga no início e metade quando estiver funcionando.' },
     ],
   },
 ]

@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
   const cta = (
     <Button asChild size="lg" variant={whatsapp ? 'whatsapp' : 'default'}>
       <a href={whatsapp ?? '#contato'} {...(whatsapp && { target: '_blank', rel: 'noopener noreferrer' })}>
-        Pedir diagnóstico grátis
+        Quero conhecer o {product.name}
       </a>
     </Button>
   )
@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: Props) {
           <h1>{product.h1}</h1>
           <p>{product.lead}</p>
           {cta}
-          <small>Conversa de 30 minutos, online. Você sai com o preço fechado.</small>
+          <small>Demonstração online e grátis, de 30 minutos. Você sai com o preço fechado.</small>
         </div>
         <Screen shot={product.hero} note={product.shotNote} first />
       </section>
@@ -148,14 +148,30 @@ export default async function ProductPage({ params }: Props) {
         <p className="prod-text">{product.limit.text}</p>
       </section>
 
-      <Process />
+      <Process
+        intro={`Você vê o ${product.name} funcionando antes de comprar.`}
+        steps={[
+          { title: 'Conte sobre a sua empresa', description: product.tell },
+          {
+            title: 'Veja funcionando',
+            description: 'Eu mostro o sistema em uma conversa online de 30 minutos, grátis, e digo se ele serve para você.',
+          },
+          {
+            title: 'Compre com preço fechado',
+            description: 'Você recebe o valor antes de decidir. Metade é paga no início e metade quando estiver funcionando.',
+          },
+          { title: 'Comece a usar', description: 'Eu configuro com os dados da sua empresa e treino quem vai usar.' },
+        ]}
+      >
+        <div className="prod-cta">{cta}</div>
+      </Process>
       <About origin={product.about} />
       <Faq questions={product.faq} />
       <section className="prod-body band band-white" aria-labelledby="outros-titulo">
         <h2 id="outros-titulo">Outros produtos</h2>
         <ProductLinks except={product.slug} />
       </section>
-      <ContactSection whatsapp={whatsapp} phone={formatPhone(profile.links?.whatsapp)} email={profile.links?.email} />
+      <ContactSection whatsapp={whatsapp} phone={formatPhone(profile.links?.whatsapp)} email={profile.links?.email} product={product.name} />
     </>
   )
 }
