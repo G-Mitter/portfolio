@@ -47,6 +47,7 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
   background: var(--bg); color: var(--fg);
 }
 .p-photo { width: 300px; }
+.p-photo img { display: block; width: 100%; height: auto; }
 .profile .p-info { padding-bottom: 48px; }
 /* Computador: dados à esquerda, foto à direita (no celular segue a ordem do HTML). */
 @media (min-width: 641px) {
