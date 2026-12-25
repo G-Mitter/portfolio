@@ -5,12 +5,12 @@ import { getPayload } from 'payload'
 import config from '@/payload.config'
 import { About } from '@/components/About'
 import { ContactSection } from '@/components/ContactSection'
-import { DemoCarousel } from '@/components/DemoCarousel'
 import { Faq } from '@/components/Faq'
 import { InstagramStrip } from '@/components/InstagramStrip'
 import { Intro } from '@/components/Intro'
 import { Process } from '@/components/Process'
 import { ProductLinks } from '@/components/ProductLinks'
+import { RobotVideo } from '@/components/RobotVideo'
 import { ProductVideo } from '@/components/ProductVideo'
 import { Statement } from '@/components/Statement'
 import { Services } from '@/components/Services'
@@ -26,35 +26,29 @@ export const dynamic = 'force-dynamic'
 // Endereço oficial da página: evita o Google tratar /?projeto=... como outra página.
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
-// Vídeos da seção "Veja os robôs trabalhando" (arquivos em public/videos/). Para somar um, é só incluir uma linha aqui.
+// Vídeos da seção "Veja os robôs trabalhando" (public/videos/robo-<name>.mp4 e -poster.jpg).
 // `match` é um pedaço do título do projeto no /admin: com ele o cartão ganha o link "Ver o projeto".
 const DEMOS = [
   {
-    name: 'Conciliador',
-    match: 'conciliador',
-    text: 'Cruza vendas, recebimentos e extrato e mostra onde o dinheiro não bateu.',
-    wide: '/videos/conciliador-demo-16x9.mp4',
-    tall: '/videos/conciliador-demo-vertical.mp4',
-    label:
-      'Demonstração do Conciliador: o robô lê as planilhas, concilia 1.248 dados em 3 segundos e mostra que o recebido ficou R$ 12.350 abaixo do vendido. Dados fictícios.',
-  },
-  {
-    name: 'Robô de Carga dos Caixas',
+    name: 'carga',
+    title: 'Carga dos Caixas',
     match: 'carga dos caixas',
-    text: 'Envia os produtos novos e alterados para os caixas de todas as lojas, sem ninguém na frente.',
-    wide: '/videos/robo-carga-16x9.mp4',
-    tall: '/videos/robo-carga-vertical.mp4',
-    label:
-      'Demonstração do Robô de Carga dos Caixas: o robô seleciona as alterações, visualiza os produtos, executa a carga e repete para as 23 lojas até aparecer "Carga concluída". Dados fictícios.',
+    text: 'O robô envia produtos e preços para os caixas das 23 lojas, sem ninguém na frente.',
+    label: 'O robô marca o que mudou, puxa os produtos, envia para os caixas, confere se chegou e repete nas 23 lojas. Dados fictícios.',
   },
   {
-    name: 'SupplyFlow',
-    match: 'supplyflow',
-    text: 'Pedido de suprimentos da filial vira linha na planilha, baixa de estoque, aviso no Chat e custo por filial, sem ninguém digitar.',
-    wide: '/videos/supplyflow-16x9.mp4',
-    tall: '/videos/supplyflow-vertical.mp4',
-    label:
-      'Demonstração do SupplyFlow: a filial envia o pedido pelo formulário, a planilha registra a demanda e dá baixa no estoque, o Chat e o e-mail avisam a entrega, e a pesquisa mostra o custo da filial no período. Dados fictícios.',
+    name: 'bi',
+    title: 'BI de Fechamento e Metas',
+    match: 'bi de fechamento',
+    text: 'Aponta onde o caixa não bateu e manda a meta do dia no WhatsApp. Eu defini as regras do BI.',
+    label: 'O BI confere o caixa das lojas, acha a diferença até o pagamento do operador e envia a meta do dia aos gerentes. Dados fictícios.',
+  },
+  {
+    name: 'fotos',
+    title: 'Fotos e cadastro de produtos',
+    match: 'fotos e cadastro',
+    text: 'Recorta as fotos, lê a ficha escrita à mão e monta o cadastro da loja virtual.',
+    label: 'As fotos são recortadas, a ficha à mão vira planilha e os produtos entram ocultos na loja virtual para revisão. De 2 horas para 5 minutos por lote. Dados fictícios.',
   },
 ]
 
@@ -65,7 +59,7 @@ type Props = {
 
 /**
  * Página inicial (guimitter.com.br): apresentação para clientes.
- * Mostra quem você é, os robôs trabalhando (carrossel com link para cada projeto) e o que você oferece,
+ * Mostra quem você é, os robôs trabalhando (um vídeo por projeto, com link) e o que você oferece,
  * e termina no formulário de contato. O feed completo fica em /portfolio.
  */
 export default async function HomePage({ searchParams }: Props) {
@@ -99,7 +93,7 @@ export default async function HomePage({ searchParams }: Props) {
     projeto ? projectMessage(profile.name, projeto) : diagnosticMessage(profile.name),
   )
   // Cada demonstração ganha o link do projeto cujo título tem o `match`; sem projeto, fica sem link.
-  const demoSlides = DEMOS.map((demo) => {
+  const demos = DEMOS.map((demo) => {
     const project = projects.docs.find((p) => p.title.toLowerCase().includes(demo.match))
     return { ...demo, href: project ? `/projetos/${project.slug}` : undefined }
   })
@@ -161,7 +155,18 @@ export default async function HomePage({ searchParams }: Props) {
       </section>
       <section className="demo band band-light" aria-labelledby="demo-titulo">
         <h2 id="demo-titulo">Veja os robôs trabalhando</h2>
-        <DemoCarousel slides={demoSlides} />
+        <div className="robots">
+          {demos.map((demo) => (
+            <figure key={demo.name}>
+              <RobotVideo name={demo.name} label={demo.label} />
+              <figcaption>
+                <b>{demo.title}</b>
+                <span>{demo.text}</span>
+                {demo.href && <Link href={demo.href}>Ver o projeto →</Link>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <small>Demonstrações com dados fictícios.</small>
         <Button asChild>
           <Link href="/projetos">Ver todos os projetos →</Link>

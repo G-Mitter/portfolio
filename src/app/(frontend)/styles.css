@@ -232,16 +232,15 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 .intro .stats span { font-size: 14px; }
 .demo { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 /* Carrossel dos robôs: um cartão por vez, todos no mesmo lugar (a caixa tem a altura do maior). */
-.rc { width: 100%; max-width: 880px; touch-action: pan-y; user-select: none; }
-.rc-slides { display: grid; }
-.rc-slide { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; }
-.rc-slide[data-active='true'] { opacity: 1; visibility: visible; transition-delay: 0s; }
-.rc figcaption { max-width: 52ch; display: flex; flex-direction: column; gap: 2px; }
-.rc figcaption b { font-family: var(--display); font-size: 20px; }
-.rc figcaption span { color: var(--muted); font-size: 16px; line-height: 1.4; }
-.rc figcaption a { margin-top: 6px; color: var(--accent); font-weight: 600; }
-.rc-controls { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 12px; }
-@media (prefers-reduced-motion: reduce) { .rc-slide { transition: none; } }
+.robots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; max-width: 1080px; }
+.robots figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.robots video { display: block; width: 100%; height: auto; border-radius: 16px; background: #141a28; }
+.robots figcaption { display: flex; flex-direction: column; gap: 2px; }
+.robots figcaption b { font-family: var(--display); font-size: 20px; }
+.robots figcaption span { color: var(--muted); font-size: 16px; line-height: 1.4; }
+.robots figcaption a { margin-top: 6px; color: var(--accent); font-weight: 600; }
+.robots .demo-pause { border: 1px solid var(--line); border-radius: 99px; background: var(--surface); padding: 6px 18px; font-weight: 600; font-size: 14px; cursor: pointer; }
+@media (max-width: 800px) { .robots { grid-template-columns: minmax(0, 400px); justify-content: center; } }
 .demo h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.2vw, 46px); line-height: 1; letter-spacing: -0.025em; margin: 0; }
 .demo small { color: var(--muted); font-size: 13px; }
 .demo-box { width: 100%; max-width: 880px; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
