@@ -36,13 +36,6 @@ const DEMOS = [
     label: 'O robô marca o que mudou, puxa os produtos, envia para os caixas, confere se chegou e repete nas 23 lojas. Dados fictícios.',
   },
   {
-    name: 'bi',
-    title: 'BI de Fechamento e Metas',
-    match: 'bi de fechamento',
-    text: 'Aponta onde o caixa não bateu e manda a meta do dia no WhatsApp. Eu defini as regras do BI.',
-    label: 'O BI confere o caixa das lojas, acha a diferença até o pagamento do operador e envia a meta do dia aos gerentes. Dados fictícios.',
-  },
-  {
     name: 'fotos',
     title: 'Fotos e cadastro de produtos',
     match: 'fotos e cadastro',
