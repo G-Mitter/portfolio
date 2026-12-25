@@ -211,12 +211,10 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 }
 
 /* Página inicial: apresentação centralizada e três projetos em destaque */
-/* Topo da home: vídeo de ponta a ponta (a metade da esquerda do vídeo é vazia de propósito, esmaece na borda)
-   e o texto por cima dela. No celular, o texto vem primeiro e o vídeo vertical logo abaixo. */
-.intro { position: relative; display: flex; align-items: center; width: 100vw; height: clamp(500px, 40vw, 600px); margin: -28px 0 0 calc(50% - 50vw); overflow: hidden; background: var(--bg); color: var(--fg); }
-.intro-video { position: absolute; right: max(0px, calc(50vw - 640px)); top: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.intro-video.tall { display: none; }
-.intro-text { position: relative; z-index: 2; width: 100%; max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+/* Topo da home: texto à esquerda e o vídeo de apresentação à direita. No celular, o vídeo vai para baixo do texto. */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px 48px; align-items: center; width: 100vw; margin: -28px 0 0 calc(50% - 50vw); padding: 32px max(24px, calc(50vw - 616px)); background: var(--bg); color: var(--fg); }
+.intro-media { width: 100%; max-width: 420px; justify-self: center; }
+.intro-text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 .intro-text > * { max-width: 580px; }
 .intro .lead { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 3.7vw, 52px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
 .intro .lead em { font-style: normal; color: var(--accent); }
@@ -646,12 +644,9 @@ html { scroll-padding-top: 88px; }
 .more li a { font-weight: 600; }
 .more-res { display: block; color: var(--muted); font-size: 14px; }
 
-/* Topo da home no celular e no tablet: o texto vem primeiro e o vídeo vertical logo abaixo. */
+/* Topo da home no celular e no tablet: o texto vem primeiro e o vídeo logo abaixo. */
 @media (max-width: 1100px) {
-  .intro { flex-direction: column; align-items: stretch; height: auto; margin-top: -28px; }
-  .intro-video.wide { display: none; }
-  .intro-text { order: 1; padding-bottom: 24px; }
-  .intro-video.tall { order: 2; display: block; position: static; width: 100%; height: auto; aspect-ratio: 4 / 5; max-width: 560px; margin-inline: auto; -webkit-mask-image: none; mask-image: none; right: auto; }
+  .intro { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; }
   .intro .stats { gap: 12px 18px; }
   .intro .stats b { font-size: 18px; }
   .intro .stats span { font-size: 13px; }
@@ -698,8 +693,6 @@ html { scroll-padding-top: 88px; }
 .sketch dl > .bad, .sketch-conversa dl > .bad:last-child { background: #c8322b; color: #fff; }
 .prod-note { margin: -18px 0 0; color: var(--muted); font-size: 15px; }
 /* Vídeo do topo: a imagem inteira livre e a barra do som sempre embaixo. */
-.film { display: flex; flex-direction: column; align-items: center; }
-.film .prod-video { width: 100%; max-width: 440px; }
 .prod-video { overflow: hidden; border-radius: 24px; background: #141a28; box-shadow: 0 18px 44px -24px rgb(20 26 40 / 0.45); }
 .pv-frame { position: relative; }
 .prod-video video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; cursor: pointer; background: #f4f6fa; }
@@ -728,7 +721,7 @@ html { scroll-padding-top: 88px; }
 .prod-voices blockquote { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
 .prod-voices figcaption { color: #5b667d; font-size: 15px; }
 .prod-voices figcaption span { display: block; }
-.prod-body h2, .products h2, .film h2 { margin: 0 0 28px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+.prod-body h2, .products h2 { margin: 0 0 28px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
 .prod-body h2:not(:first-child) { margin-top: 56px; }
 .prod-text { margin: 0; max-width: 62ch; color: var(--muted); font-size: 18px; line-height: 1.55; }
 .prod-body > dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 0; }

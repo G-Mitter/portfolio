@@ -1,14 +1,14 @@
 import Image from 'next/image'
 
-import { HeroVideos } from '@/components/HeroVideos'
+import { ProductVideo } from '@/components/ProductVideo'
 import { Button } from '@/components/ui/button'
 import { diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
 import type { Profile } from '@/payload-types'
 
 /**
- * Topo da página inicial: o vídeo "Um dia da loja" (dados fictícios) ocupa a largura toda e o texto fica sobre ele.
+ * Topo da página inicial: o texto e, ao lado, o vídeo falado de apresentação (começa mudo).
  * O visitante vê, de uma vez: a promessa, o botão do diagnóstico grátis, o rosto de quem atende e os números.
- * No celular o texto vem primeiro e o vídeo vertical logo abaixo (ver .intro no styles.css).
+ * No celular o texto vem primeiro e o vídeo logo abaixo (ver .intro no styles.css).
  * O título e o texto de apoio ficam aqui no código; o número do WhatsApp e o nome vêm do Perfil (/admin).
  */
 export function Intro({ profile, projectCount }: { profile: Profile; projectCount: number }) {
@@ -17,7 +17,6 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
 
   return (
     <header className="intro" data-onde="topo">
-      <HeroVideos />
       <div className="intro-text">
         <h1 className="lead">
           Menos trabalho repetido. <em>Mais tempo para vender.</em>
@@ -58,6 +57,13 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
             <b>{projectCount} projetos</b> <span>entregues e funcionando</span>
           </li>
         </ul>
+      </div>
+      <div className="intro-media">
+        <ProductVideo
+          src="/videos/home.mp4"
+          poster="/videos/home-poster.jpg"
+          label="Vídeo de apresentação: os robôs tiram o trabalho repetitivo da sua equipe, como responder clientes, montar a escala 5x2, conferir vendas e baixar os arquivos da contabilidade. Diagnóstico grátis. Dados fictícios."
+        />
       </div>
     </header>
   )
