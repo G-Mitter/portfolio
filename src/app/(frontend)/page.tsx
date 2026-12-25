@@ -11,6 +11,7 @@ import { InstagramStrip } from '@/components/InstagramStrip'
 import { Intro } from '@/components/Intro'
 import { Process } from '@/components/Process'
 import { ProductLinks } from '@/components/ProductLinks'
+import { ProductVideo } from '@/components/ProductVideo'
 import { Statement } from '@/components/Statement'
 import { Services } from '@/components/Services'
 import { Testimonials } from '@/components/Testimonials'
@@ -145,6 +146,14 @@ export default async function HomePage({ searchParams }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
       <Intro profile={profile} projectCount={projects.totalDocs} />
+      <section className="film band band-white" aria-labelledby="video-titulo">
+        <h2 id="video-titulo">Veja em 45 segundos</h2>
+        <ProductVideo
+          src="/videos/home.mp4"
+          poster="/videos/home-poster.jpg"
+          label="Vídeo de apresentação: os robôs tiram o trabalho repetitivo da sua equipe, como responder clientes, montar a escala 5x2, conferir vendas e baixar os arquivos da contabilidade. Diagnóstico grátis. Dados fictícios."
+        />
+      </section>
       <Statement />
       <section className="products band band-white" aria-labelledby="produtos-titulo">
         <h2 id="produtos-titulo">Conheça os produtos</h2>
