@@ -1,5 +1,15 @@
 /** Tela do sistema em public/produtos/, sempre com dados fictícios. */
-type Shot = { src: string; width: number; height: number; alt: string }
+export type Shot = {
+  src: string
+  width: number
+  height: number
+  alt: string
+  /** Recorte só da parte que importa, para a letra não ficar miúda no celular. */
+  phone?: { src: string; width: number; height: number }
+}
+
+/** Uma linha do desenho "à mão x com o produto". `bad` marca o que deu errado. */
+type SketchRow = { label: string; value: string; bad?: boolean }
 
 export type Product = {
   /** Endereço da página: diz o que a pessoa busca no Google, não o nome do produto. */
@@ -12,11 +22,20 @@ export type Product = {
   description: string
   h1: string
   lead: string
-  hero: Shot
+  /** O topo tem uma tela (`hero`) ou um vídeo (`video`). */
+  hero?: Shot
+  /** Vídeo 4:5 do topo (public/videos/): toca sozinho e sem som. */
+  video?: { src: string; poster: string; label: string }
   /** Vai embaixo de cada tela: avisa que os dados são fictícios. */
   shotNote: string
   /** O mesmo trabalho sem e com o produto. */
-  problem: { title: string; before: string[]; after: string[] }
+  problem: {
+    title: string
+    before: string[]
+    after: string[]
+    /** Desenho acima dos textos, próprio de cada produto: dias da semana, conversa ou lista. */
+    sketch: { kind: 'semana' | 'conversa' | 'lista'; before: SketchRow[]; after: SketchRow[] }
+  }
   /** Situações do dia a dia, cada uma com a tela que a resolve. */
   scenes: { when?: string; title: string; text: string; shot: Shot }[]
   features: { title: string; text: string }[]
@@ -28,6 +47,8 @@ export type Product = {
    */
   testimonials: { quote: string; name: string; role?: string }[]
   limit: { title: string; text: string }
+  /** Como o texto chama o negócio do cliente. Sem isto, "empresa". */
+  business?: string
   /** Troca a frase do "Quem vai fazer" quando o produto ainda não roda na rede de lojas. */
   about?: string
   /** Primeiro passo da compra: o que a pessoa conta sobre a empresa dela no WhatsApp. */
@@ -49,7 +70,11 @@ export const PRODUCTS: Product[] = [
       'O CincoDois monta a escala 5x2 de todas as suas lojas, confere as 42 horas, respeita feriados e férias e envia para cada loja. Demonstração grátis.',
     h1: 'Monte a escala 5x2 das suas lojas sem planilha',
     lead: 'O CincoDois monta o mês de todas as lojas com um clique, confere as 42 horas e manda a escala de cada loja por e-mail.',
-    hero: { src: '/produtos/cincodois-escala.webp', width: 1120, height: 1070, alt: 'Escala de uma semana: cada pessoa folga em um dia diferente e uma está de férias' },
+    video: {
+      src: '/videos/cincodois.mp4',
+      poster: '/videos/cincodois-poster.jpg',
+      label: 'Vídeo do CincoDois: um clique monta a escala do mês, o sistema avisa quando a loja fica sem líder, confere as 42 horas e envia a escala para cada loja',
+    },
     shotNote: 'Tela do sistema, com lojas e pessoas inventadas',
     problem: {
       title: 'Você fecha a escala de uma loja e falta gente na outra',
@@ -63,12 +88,31 @@ export const PRODUCTS: Product[] = [
         'O sistema soma as horas de cada semana.',
         'O aviso aparece antes de a escala sair.',
       ],
+      sketch: {
+        kind: 'semana',
+        before: [
+          { label: 'seg', value: '5' },
+          { label: 'ter', value: '5' },
+          { label: 'qua', value: '4' },
+          { label: 'qui', value: '5' },
+          { label: 'sex', value: '5' },
+          { label: 'sáb', value: '1', bad: true },
+        ],
+        after: [
+          { label: 'seg', value: '4' },
+          { label: 'ter', value: '4' },
+          { label: 'qua', value: '4' },
+          { label: 'qui', value: '4' },
+          { label: 'sex', value: '4' },
+          { label: 'sáb', value: '5' },
+        ],
+      },
     },
     scenes: [
       {
         title: 'Dois gerentes de folga no mesmo dia? Ele avisa',
         text: 'Alguém trocou uma folga na mão. O sistema mostra o dia e quem ficou de folga junto, antes de a loja receber a escala.',
-        shot: { src: '/produtos/cincodois-aviso.webp', width: 1120, height: 1174, alt: 'Aviso do sistema: Hugo e Iara, gerente e subgerente, folgam no mesmo dia' },
+        shot: { src: '/produtos/cincodois-aviso.webp', width: 1120, height: 1174, alt: 'Aviso do sistema: Hugo e Iara, gerente e subgerente, folgam no mesmo dia', phone: { src: '/produtos/cincodois-aviso-cel.webp', width: 1120, height: 582 } },
       },
       {
         title: 'As 42 horas conferidas, semana por semana',
@@ -82,12 +126,12 @@ export const PRODUCTS: Product[] = [
       },
     ],
     features: [
-      { title: 'Duas folgas por semana', text: 'Os dias seguem a preferência da sua loja.' },
+      { title: 'As regras da sua empresa', text: 'As folgas seguem a preferência da loja. Líderes não folgam juntos, e você escolhe quais outros cargos também não.' },
       { title: 'Rodízio de domingo', text: 'Ninguém trabalha domingos seguidos demais. O mês anterior também entra na conta.' },
       { title: 'Feriado e férias', text: 'Você marca se a loja abre e quem está fora. A escala já sai com isso.' },
       { title: 'Mudou depois? Ele avisa', text: 'O sistema mostra quais lojas precisam receber a escala de novo.' },
     ],
-    proof: 'Hoje ele monta a escala de 24 lojas com um clique.',
+    proof: 'Hoje ele monta a escala de uma rede inteira de lojas com um clique.',
     testimonials: [],
     limit: {
       title: 'Quando você não precisa dele',
@@ -105,6 +149,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'atendente-whatsapp-clinicas',
+    business: 'clínica',
     name: 'Já Respondo',
     logo: { src: '/produtos/ja-respondo.svg', width: 685 },
     short: 'Responde o paciente no WhatsApp e marca a consulta na agenda.',
@@ -127,13 +172,24 @@ export const PRODUCTS: Product[] = [
         'Ele responde com um número e a consulta fica marcada.',
         'A recepção cuida de quem está na frente dela.',
       ],
+      sketch: {
+        kind: 'conversa',
+        before: [
+          { label: 'Paciente, 21h47', value: 'Oi! Tem horário amanhã?' },
+          { label: 'Clínica', value: 'Sem resposta', bad: true },
+        ],
+        after: [
+          { label: 'Paciente, 21h47', value: 'Oi! Tem horário amanhã?' },
+          { label: 'Clínica, 21h47', value: 'Tenho sim: 9h ou 14h. Qual você prefere?' },
+        ],
+      },
     },
     scenes: [
       {
         when: 'Na manhã seguinte',
         title: 'A consulta já está na agenda',
         text: 'A recepção abre o dia e vê o que foi marcado à noite. Cada consulta já ocupa o tempo certo.',
-        shot: { src: '/produtos/ja-respondo-agenda.webp', width: 1120, height: 1154, alt: 'Agenda de terça com a limpeza de Marina às 14h, marcada pelo WhatsApp' },
+        shot: { src: '/produtos/ja-respondo-dia.webp', width: 1120, height: 1152, alt: 'Agenda de terça com a limpeza de Marina às 14h, marcada pelo WhatsApp' },
       },
       {
         when: 'Na véspera',
@@ -180,7 +236,7 @@ export const PRODUCTS: Product[] = [
       'O Tira-Teima compara as vendas com a maquininha, o Pix e o extrato do banco e mostra qual venda não caiu na conta. Peça uma demonstração grátis.',
     h1: 'Descubra qual venda não caiu na conta',
     lead: 'O Tira-Teima compara o que a loja vendeu no cartão e no Pix com o que entrou no banco. Depois, mostra o dia e o valor que não bateram.',
-    hero: { src: '/produtos/tira-teima-mes.webp', width: 1120, height: 1476, alt: 'Calendário do mês: dias certos em verde e quatro dias com diferença em vermelho' },
+    hero: { src: '/produtos/tira-teima-calendario.webp', width: 1120, height: 914, alt: 'Calendário do mês: dias certos em verde e quatro dias com diferença em vermelho' },
     shotNote: 'Tela do sistema, com lojas e valores inventados',
     problem: {
       title: 'O sistema diz um valor, a maquininha diz outro',
@@ -194,6 +250,18 @@ export const PRODUCTS: Product[] = [
         'O sistema confere todas as vendas do mês.',
         'Cada diferença aparece com loja, dia e valor.',
       ],
+      sketch: {
+        kind: 'lista',
+        before: [
+          { label: 'Sistema de vendas', value: 'R$ 1.600,00' },
+          { label: 'Maquininha', value: 'R$ 1.543,89' },
+          { label: 'Banco', value: 'R$ 1.459,59', bad: true },
+        ],
+        after: [
+          { label: 'Taxa da maquininha', value: 'R$ 56,11, certo' },
+          { label: 'Loja Norte, dia 5', value: 'faltam R$ 84,30' },
+        ],
+      },
     },
     scenes: [
       {
@@ -249,10 +317,23 @@ export const PRODUCTS: Product[] = [
         'Se faltar um arquivo, a contabilidade avisa perto do prazo.',
       ],
       after: [
-        'Você escolhe o mês e clica uma vez.',
+        'Você escolhe o mês, os arquivos e as lojas.',
         'O robô passa por todas as lojas.',
         'A tela mostra o que saiu e o que falta conferir.',
       ],
+      sketch: {
+        kind: 'lista',
+        before: [
+          { label: 'Loja 1', value: 'baixando' },
+          { label: 'Loja 2', value: 'falta fazer', bad: true },
+          { label: 'Loja 3', value: 'falta fazer', bad: true },
+        ],
+        after: [
+          { label: 'Loja 1', value: 'pronto' },
+          { label: 'Loja 2', value: 'pronto' },
+          { label: 'Loja 3', value: 'pronto' },
+        ],
+      },
     },
     scenes: [
       {
@@ -263,7 +344,7 @@ export const PRODUCTS: Product[] = [
       {
         title: 'O sistema travou? Ele abre de novo e continua',
         text: 'Você acompanha cada passo pela tela. O robô segue de onde parou.',
-        shot: { src: '/produtos/spedito-rodando.webp', width: 1160, height: 911, alt: 'Andamento do robô: o sistema travou, ele fechou, abriu de novo e terminou o arquivo' },
+        shot: { src: '/produtos/spedito-rodando.webp', width: 1160, height: 911, alt: 'Andamento do robô: o sistema travou, ele fechou, abriu de novo e terminou o arquivo', phone: { src: '/produtos/spedito-rodando-cel.webp', width: 1160, height: 490 } },
       },
     ],
     features: [

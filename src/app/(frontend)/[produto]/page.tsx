@@ -10,8 +10,11 @@ import { ContactSection } from '@/components/ContactSection'
 import { Faq } from '@/components/Faq'
 import { Process } from '@/components/Process'
 import { ProductLinks } from '@/components/ProductLinks'
+import { ProductVideo } from '@/components/ProductVideo'
+import { Sketch } from '@/components/Sketch'
 import { Button } from '@/components/ui/button'
-import { PRODUCTS, type Product } from '@/lib/products'
+import { WhatsAppIcon } from '@/components/WhatsAppIcon'
+import { PRODUCTS, type Shot } from '@/lib/products'
 import { formatPhone, productMessage, whatsappUrl } from '@/lib/whatsapp'
 
 type Props = { params: Promise<{ produto: string }> }
@@ -40,12 +43,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-/** Uma tela do sistema com o aviso de dados fictícios embaixo. */
-function Screen({ shot, note, first }: { shot: Product['hero']; note: string; first?: boolean }) {
+/** Uma tela do sistema. O aviso de dados fictícios (`note`) fica embaixo; no celular entra o recorte, se houver. */
+function Screen({ shot, note, first }: { shot: Shot; note?: string; first?: boolean }) {
+  const { phone, ...full } = shot
   return (
     <figure className="prod-shot">
-      <Image {...shot} alt={shot.alt} sizes="(min-width: 861px) 460px, 100vw" priority={first} />
-      <figcaption>{note}</figcaption>
+      <Image className={phone && 'wide'} {...full} alt={full.alt} sizes="(min-width: 861px) 540px, 100vw" priority={first} />
+      {phone && <Image className="tall" {...phone} alt={full.alt} sizes="100vw" />}
+      {note && <figcaption>{note}</figcaption>}
     </figure>
   )
 }
@@ -59,16 +64,19 @@ export default async function ProductPage({ params }: Props) {
   const profile = await payload.findGlobal({ slug: 'profile', depth: 0 })
   const whatsapp = whatsappUrl(profile.links?.whatsapp, productMessage(profile.name, product.name))
 
+  const business = product.business ?? 'empresa'
+
   const cta = (
-    <Button asChild size="lg" variant={whatsapp ? 'whatsapp' : 'default'}>
+    <Button asChild size="lg" variant={whatsapp ? 'whatsapp' : 'default'} className="prod-btn">
       <a href={whatsapp ?? '#contato'} {...(whatsapp && { target: '_blank', rel: 'noopener noreferrer' })}>
+        {whatsapp && <WhatsAppIcon />}
         Quero conhecer o {product.name}
       </a>
     </Button>
   )
 
   return (
-    <>
+    <div className="prod-page">
       <section className="prod-hero" data-onde="produto-topo">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG fixo, sem otimização */}
@@ -76,9 +84,10 @@ export default async function ProductPage({ params }: Props) {
           <h1>{product.h1}</h1>
           <p>{product.lead}</p>
           {cta}
-          <small>Demonstração online e grátis, de 30 minutos. Você sai com o preço fechado.</small>
+          <small>{whatsapp && 'Abre o WhatsApp. '}Demonstração online e grátis, de 30 minutos.</small>
         </div>
-        <Screen shot={product.hero} note={product.shotNote} first />
+        {product.video && <ProductVideo {...product.video} />}
+        {product.hero && <Screen shot={product.hero} note={product.shotNote} first />}
       </section>
 
       <section className="prod-body band band-white" aria-labelledby="problema-titulo">
@@ -86,10 +95,12 @@ export default async function ProductPage({ params }: Props) {
         <div className="prod-compare">
           <div>
             <h3>Hoje, à mão</h3>
+            <Sketch kind={product.problem.sketch.kind} rows={product.problem.sketch.before} />
             <ul>{product.problem.before.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
           <div>
             <h3>Com o {product.name}</h3>
+            <Sketch kind={product.problem.sketch.kind} rows={product.problem.sketch.after} />
             <ul>{product.problem.after.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </div>
@@ -97,6 +108,7 @@ export default async function ProductPage({ params }: Props) {
 
       <section className="prod-body band band-light" aria-labelledby="telas-titulo" data-onde="produto-telas">
         <h2 id="telas-titulo">Veja o <span className="prod-name">{product.name}</span> trabalhando</h2>
+        <p className="prod-note">{product.shotNote}.</p>
         {product.scenes.map((scene) => (
           <div key={scene.title} className="prod-scene">
             <div>
@@ -104,7 +116,7 @@ export default async function ProductPage({ params }: Props) {
               <h3>{scene.title}</h3>
               <p>{scene.text}</p>
             </div>
-            <Screen shot={scene.shot} note={product.shotNote} />
+            <Screen shot={scene.shot} />
           </div>
         ))}
         <div className="prod-cta">{cta}</div>
@@ -141,9 +153,6 @@ export default async function ProductPage({ params }: Props) {
             </div>
           ))}
         </dl>
-        <Link className="prod-case" href={`/projetos/${product.caseSlug}`}>
-          Ver como foi feito →
-        </Link>
         <h2>{product.limit.title}</h2>
         <p className="prod-text">{product.limit.text}</p>
       </section>
@@ -151,7 +160,7 @@ export default async function ProductPage({ params }: Props) {
       <Process
         intro={`Você vê o ${product.name} funcionando antes de comprar.`}
         steps={[
-          { title: 'Conte sobre a sua empresa', description: product.tell },
+          { title: `Conte sobre a sua ${business}`, description: product.tell },
           {
             title: 'Veja funcionando',
             description: 'Eu mostro o sistema em uma conversa online de 30 minutos, grátis, e digo se ele serve para você.',
@@ -160,18 +169,21 @@ export default async function ProductPage({ params }: Props) {
             title: 'Compre com preço fechado',
             description: 'Você recebe o valor antes de decidir. Metade é paga no início e metade quando estiver funcionando.',
           },
-          { title: 'Comece a usar', description: 'Eu configuro com os dados da sua empresa e treino quem vai usar.' },
+          { title: 'Comece a usar', description: `Eu configuro com os dados da sua ${business} e treino quem vai usar.` },
         ]}
       >
         <div className="prod-cta">{cta}</div>
       </Process>
-      <About origin={product.about} />
+      <About origin={product.about} stats={false} />
       <Faq questions={product.faq} />
+      <ContactSection whatsapp={whatsapp} phone={formatPhone(profile.links?.whatsapp)} email={profile.links?.email} product={product.name} business={business} />
       <section className="prod-body band band-white" aria-labelledby="outros-titulo">
         <h2 id="outros-titulo">Outros produtos</h2>
         <ProductLinks except={product.slug} />
+        <Link className="prod-case" href={`/projetos/${product.caseSlug}`}>
+          Ler a história do {product.name}
+        </Link>
       </section>
-      <ContactSection whatsapp={whatsapp} phone={formatPhone(profile.links?.whatsapp)} email={profile.links?.email} product={product.name} />
-    </>
+    </div>
   )
 }
