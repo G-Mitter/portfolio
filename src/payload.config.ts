@@ -15,6 +15,7 @@ import { Campaigns } from './collections/Campaigns'
 import { InstagramPosts } from './collections/InstagramPosts'
 import { Projects } from './collections/Projects'
 import { Likes } from './collections/Likes'
+import { GoogleReviews } from './collections/GoogleReviews'
 import { Messages } from './collections/Messages'
 import { PageViews } from './collections/PageViews'
 import { PageViewDays } from './collections/PageViewDays'
@@ -35,7 +36,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Projects, Messages, PageViews, PageViewDays, PageViewSources, PageViewPlaces, PageViewTimes, Likes, Media, MarketingFiles, Campaigns, InstagramPosts, Users],
+  collections: [Projects, Messages, PageViews, PageViewDays, PageViewSources, PageViewPlaces, PageViewTimes, Likes, Media, MarketingFiles, Campaigns, InstagramPosts, GoogleReviews, Users],
   globals: [Profile, InstagramConnection],
   // Painel /admin em português
   i18n: {
