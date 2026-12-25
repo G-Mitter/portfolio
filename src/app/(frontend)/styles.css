@@ -259,18 +259,42 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 
 /* Como posso ajudar */
 .services h2, .process h2, .timeline h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.2vw, 46px); line-height: 1; letter-spacing: -0.025em; margin: 0 0 32px; }
-/* Serviços: linhas de largura total, título grande à esquerda e explicação à direita. */
-.services ul { max-width: 880px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.services li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 8px 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.services h3 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3vw, 34px); line-height: 1.02; }
-.services h3::after { content: ' \2192'; color: var(--accent); opacity: 0; }
-.services h3 { display: flex; align-items: center; gap: 14px; }
-.svc-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 20px; }
+/* Serviços: pílulas lado a lado; a que abre ocupa a linha toda e mostra o texto e os links. */
+.services ul { display: flex; flex-wrap: wrap; gap: 12px; max-width: 880px; margin: 0; padding: 0; list-style: none; }
+.services li { max-width: 100%; border: 1px solid var(--line); border-radius: 30px; background: var(--surface); }
+.services li:has([open]) { flex-basis: 100%; border-color: var(--accent); }
+.services summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 7px 20px 7px 8px; border-radius: 30px; cursor: pointer; list-style: none; }
+.services summary::-webkit-details-marker { display: none; }
+.services summary::after { content: '+'; flex: none; margin-left: auto; color: var(--accent); font-size: 24px; line-height: 1; }
+.services [open] > summary::after { content: '\2212'; }
+.services h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(17px, 2vw, 20px); line-height: 1.2; }
+.services svg { flex: none; width: 44px; height: 44px; padding: 9px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.services svg circle, .services .i-cursor { fill: currentColor; stroke: none; }
+.svc-body { padding: 4px 20px 14px 64px; }
+.services p { margin: 0; max-width: 52ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.svc-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; }
 .svc-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .svc-links a:hover { text-decoration: underline; }
-/* A faixa das condições continua a dos passos: sem o respiro de cima, as duas leem-se como uma seção. */
-.services p { margin: 0; max-width: 46ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
-@media (hover: hover) { .services li:hover h3::after { opacity: 1; } }
+/* Ícones: o traço se desenha conforme a seção entra na tela; ao abrir (ou passar o mouse) cada um faz o seu gesto 3 vezes e para. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes svc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes svc-blink { 0%, 40%, 60%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
+  @keyframes svc-light { 50% { opacity: 0.2; } }
+  @keyframes svc-click { 0% { transform: translate(5px, 5px); } 50%, 70%, 100% { transform: none; } 60% { transform: scale(0.75); } }
+  @keyframes svc-type { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-2.5px); } }
+  @supports (animation-timeline: view()) {
+    .services svg { view-timeline: --icone; }
+    .services .draw { stroke-dasharray: 1; animation: svc-draw linear both; animation-timeline: --icone; animation-range: entry 20% cover 35%; }
+  }
+  .services svg circle, .services svg g, .services .i-cursor { transform-box: fill-box; transform-origin: center; }
+  .services :is([open] > summary, summary:hover) .i-eyes { animation: svc-blink 1.4s ease-in-out 3; }
+  .services :is([open] > summary, summary:hover) .i-light { animation: svc-light 1.4s ease-in-out 3; }
+  .services :is([open] > summary, summary:hover) .i-cursor { animation: svc-click 1.4s ease-out 3; }
+  .services :is([open] > summary, summary:hover) .i-signal { stroke-dasharray: 1; animation: svc-draw 1.4s ease-in-out 3; animation-timeline: auto; animation-range: normal; }
+  .services :is([open] > summary, summary:hover) .i-dots circle { animation: svc-type 1.2s ease-in-out var(--espera, 0s) 3; }
+  .services .i-dots circle:nth-child(2) { --espera: 0.15s; }
+  .services .i-dots circle:nth-child(3) { --espera: 0.3s; }
+}
 
 /* Minha trajetória: linha vertical azul com um ponto em cada marco. */
 .about { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); column-gap: 48px; align-items: center; }
@@ -356,8 +380,7 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
   .skills dl { grid-template-columns: 1fr; gap: 4px; }
   .skills dl > div + div dt { margin-top: 10px; }
   /* Destaques: uma fileira que desliza para o lado, com o próximo cartão aparecendo na ponta. */
-  .services li { grid-template-columns: 1fr; padding: 22px 0; }
-  .svc-links { grid-column: 1; }
+  .svc-body { padding-left: 20px; }
   .process li { grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; padding: 22px 0; }
   .process li::before { font-size: 44px; }
   /* Celular: foto e nome lado a lado; o resto ocupa a largura toda embaixo */
@@ -522,9 +545,6 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 
   .cover-img, .post .cover { transition: transform 0.4s ease; }
   @media (hover: hover) { .post:hover .cover-img, .post:hover .cover { transform: scale(1.04); } }
-  .services h3 { transition: transform 0.25s ease; }
-  .services h3::after { transition: opacity 0.25s ease; }
-  @media (hover: hover) { .services li:hover h3 { transform: translateX(10px); } }
 }
 
 /* Barra de progresso de leitura: fica escondida e só aparece onde o navegador entende animation-timeline
