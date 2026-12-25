@@ -158,7 +158,11 @@ export const PRODUCTS: Product[] = [
       'O Já Respondo atende o paciente no WhatsApp, mostra os horários livres e marca a consulta na agenda, até com a recepção fechada. Peça uma demonstração.',
     h1: 'Sua clínica marca consulta pelo WhatsApp mesmo fechada',
     lead: 'O paciente chama à noite, escolhe um horário livre e a consulta entra na agenda. De manhã, a recepção já encontra tudo marcado.',
-    hero: { src: '/produtos/ja-respondo-noite.webp', width: 1120, height: 1292, alt: 'Conversa às 21h47: o paciente pede limpeza, recebe três horários, responde 2 e a consulta é marcada' },
+    video: {
+      src: '/videos/ja-respondo.mp4',
+      poster: '/videos/ja-respondo-poster.jpg',
+      label: 'Vídeo do Já Respondo: um paciente chama às 21h47, escolhe um horário livre e a consulta entra na agenda, com lembrete na véspera e a recepção chamada quando é urgente',
+    },
     shotNote: 'Exemplo, com clínica e pacientes inventados',
     problem: {
       title: 'Quem chama à noite não espera até amanhã',
@@ -236,7 +240,11 @@ export const PRODUCTS: Product[] = [
       'O Tira-Teima compara as vendas com a maquininha, o Pix e o extrato do banco e mostra qual venda não caiu na conta. Peça uma demonstração grátis.',
     h1: 'Descubra qual venda não caiu na conta',
     lead: 'O Tira-Teima compara o que a loja vendeu no cartão e no Pix com o que entrou no banco. Depois, mostra o dia e o valor que não bateram.',
-    hero: { src: '/produtos/tira-teima-calendario.webp', width: 1120, height: 914, alt: 'Calendário do mês: dias certos em verde e quatro dias com diferença em vermelho' },
+    video: {
+      src: '/videos/tira-teima.mp4',
+      poster: '/videos/tira-teima-poster.jpg',
+      label: 'Vídeo do Tira-Teima: compara as vendas no cartão e no Pix com o extrato do banco, desconta a taxa da maquininha, mostra a loja, o dia e o valor que faltou e já escreve a cobrança',
+    },
     shotNote: 'Tela do sistema, com lojas e valores inventados',
     problem: {
       title: 'O sistema diz um valor, a maquininha diz outro',
@@ -307,7 +315,11 @@ export const PRODUCTS: Product[] = [
       'O Spedito baixa do seu sistema as notas (XML), o ICMS, o SPED e os relatórios de todas as lojas e guarda tudo com o nome certo. Demonstração grátis.',
     h1: 'Os arquivos da contabilidade baixados sozinhos, loja por loja',
     lead: 'O Spedito entra no sistema que você já usa e baixa as notas, os arquivos de imposto (ICMS e SPED) e os relatórios de cada loja. Tudo vai para a pasta certa.',
-    hero: { src: '/produtos/spedito-grade.webp', width: 1120, height: 868, alt: 'Tabela do mês com seis lojas: quase tudo pronto, uma loja sem movimento e um SPED para conferir' },
+    video: {
+      src: '/videos/spedito.mp4',
+      poster: '/videos/spedito-poster.jpg',
+      label: 'Vídeo do Spedito: um robô baixa as notas, os impostos e os relatórios de cada loja, salva com o nome certo e mostra o que falta conferir',
+    },
     shotNote: 'Tela do sistema, com lojas inventadas',
     problem: {
       title: 'Todo mês, alguém para dois dias só para baixar arquivo',
