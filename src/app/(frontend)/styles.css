@@ -545,9 +545,6 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 
   .cover-img, .post .cover { transition: transform 0.4s ease; }
   @media (hover: hover) { .post:hover .cover-img, .post:hover .cover { transform: scale(1.04); } }
-  .services h3 { transition: transform 0.25s ease; }
-  .services h3::after { transition: opacity 0.25s ease; }
-  @media (hover: hover) { .services li:hover h3 { transform: translateX(10px); } }
 }
 
 /* Barra de progresso de leitura: fica escondida e só aparece onde o navegador entende animation-timeline
