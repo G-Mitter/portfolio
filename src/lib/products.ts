@@ -158,7 +158,11 @@ export const PRODUCTS: Product[] = [
       'O Já Respondo atende o paciente no WhatsApp, mostra os horários livres e marca a consulta na agenda, até com a recepção fechada. Peça uma demonstração.',
     h1: 'Sua clínica marca consulta pelo WhatsApp mesmo fechada',
     lead: 'O paciente chama à noite, escolhe um horário livre e a consulta entra na agenda. De manhã, a recepção já encontra tudo marcado.',
-    hero: { src: '/produtos/ja-respondo-noite.webp', width: 1120, height: 1292, alt: 'Conversa às 21h47: o paciente pede limpeza, recebe três horários, responde 2 e a consulta é marcada' },
+    video: {
+      src: '/videos/ja-respondo.mp4',
+      poster: '/videos/ja-respondo-poster.jpg',
+      label: 'Vídeo do Já Respondo: um paciente chama às 21h47, escolhe um horário livre e a consulta entra na agenda, com lembrete na véspera e a recepção chamada quando é urgente',
+    },
     shotNote: 'Exemplo, com clínica e pacientes inventados',
     problem: {
       title: 'Quem chama à noite não espera até amanhã',
