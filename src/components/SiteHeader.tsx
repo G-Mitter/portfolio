@@ -9,6 +9,7 @@ import { diagnosticMessage, productMessage, whatsappUrl } from '@/lib/whatsapp'
 
 /** Links do cabeçalho. Os #...-titulo são os ids dos títulos de cada seção da home. */
 const LINKS = [
+  { label: 'Produtos', href: '/#produtos-titulo' },
   { label: 'Projetos', href: '/projetos' },
   { label: 'Serviços', href: '/#servicos-titulo' },
   { label: 'Como funciona', href: '/#processo-titulo' },

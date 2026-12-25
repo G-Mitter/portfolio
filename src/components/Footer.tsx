@@ -3,11 +3,12 @@ import { getPayload } from 'payload'
 
 import config from '@/payload.config'
 import { LogoMark } from '@/components/LogoMark'
+import { PRODUCTS } from '@/lib/products'
 import { instagramUrl } from '@/lib/instagram'
 import { contactMessage, formatPhone, whatsappUrl } from '@/lib/whatsapp'
 
 /**
- * Rodapé do site em três áreas: marca, navegação e contato.
+ * Rodapé do site em quatro áreas: marca, navegação, produtos e contato.
  * O contato é para o cliente (WhatsApp com o número escrito, Instagram, e-mail);
  * LinkedIn, GitHub e currículo ficam na página /portfolio, ligada por "Para recrutadores".
  * Os dados de contato vêm do Perfil (/admin); o que estiver vazio não aparece.
@@ -42,6 +43,14 @@ export async function Footer() {
             <li><Link href="/projetos">Projetos</Link></li>
             <li><Link href="/#contato">Contato</Link></li>
             <li><Link href="/portfolio">Para recrutadores</Link></li>
+          </ul>
+        </nav>
+        <nav aria-label="Produtos">
+          <h2>Produtos</h2>
+          <ul>
+            {PRODUCTS.map((p) => (
+              <li key={p.slug}><Link href={`/${p.slug}`}>{p.name}</Link></li>
+            ))}
           </ul>
         </nav>
         <div>

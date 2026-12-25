@@ -10,6 +10,7 @@ import { Faq } from '@/components/Faq'
 import { InstagramStrip } from '@/components/InstagramStrip'
 import { Intro } from '@/components/Intro'
 import { Process } from '@/components/Process'
+import { ProductLinks } from '@/components/ProductLinks'
 import { Statement } from '@/components/Statement'
 import { Services } from '@/components/Services'
 import { Testimonials } from '@/components/Testimonials'
@@ -145,6 +146,10 @@ export default async function HomePage({ searchParams }: Props) {
       />
       <Intro profile={profile} projectCount={projects.totalDocs} />
       <Statement />
+      <section className="products band band-white" aria-labelledby="produtos-titulo">
+        <h2 id="produtos-titulo">Conheça os produtos</h2>
+        <ProductLinks />
+      </section>
       <section className="demo band band-light" aria-labelledby="demo-titulo">
         <h2 id="demo-titulo">Veja os robôs trabalhando</h2>
         <DemoCarousel slides={demoSlides} />

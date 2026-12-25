@@ -405,7 +405,7 @@ body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); fon
 
 /* Rodapé escuro de ponta a ponta: marca, navegação e contato lado a lado (empilhados no celular). */
 .foot { padding: 40px max(16px, calc(50vw - 467px)) 24px; background: var(--bg); color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
-.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 32px; }
 .foot h2 { margin: 0 0 8px; color: var(--fg); font-family: var(--body); font-size: 14px; font-weight: 600; }
 .foot ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .foot li { display: flex; align-items: center; min-height: 32px; }
@@ -602,9 +602,12 @@ html { scroll-padding-top: 88px; }
 .sh-menu summary::-webkit-details-marker { display: none; }
 .sh-menu nav { position: absolute; right: 0; top: calc(100% + 8px); min-width: 200px; display: flex; flex-direction: column; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 28px rgb(20 26 40 / 0.12); }
 .sh-menu nav a { padding: 12px; }
-@media (max-width: 760px) {
+/* Com seis links, o menu em linha só cabe a partir de 881px. */
+@media (max-width: 880px) {
   .sh-nav { display: none; }
   .sh-menu { display: block; }
+}
+@media (max-width: 760px) {
   .sh-bar { gap: 10px; min-height: 60px; padding-block: 10px; }
   .logo-mark { font-size: 20px; }
   .sh-cta { padding: 9px 12px; font-size: 14px; }
@@ -724,8 +727,8 @@ html { scroll-padding-top: 88px; }
 .prod-voices blockquote { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4; }
 .prod-voices figcaption { color: #5b667d; font-size: 15px; }
 .prod-voices figcaption span { display: block; }
-.prod-body h2, .services h2.prod-title { margin: 0 0 28px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
-.prod-body h2:not(:first-child), .services h2.prod-title { margin-top: 56px; }
+.prod-body h2, .products h2 { margin: 0 0 28px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+.prod-body h2:not(:first-child) { margin-top: 56px; }
 .prod-text { margin: 0; max-width: 62ch; color: var(--muted); font-size: 18px; line-height: 1.55; }
 .prod-body > dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 0; }
 .prod-body > dl > div { padding: 20px 0; border-top: 1px solid var(--line); }
@@ -733,9 +736,9 @@ html { scroll-padding-top: 88px; }
 .prod-body > dl dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
 .prod-case { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
 .prod-case:hover { text-decoration: underline; }
-.services .prod-links, .prod-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; max-width: none; margin: 0; padding: 0; list-style: none; border: 0; }
-.services .prod-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.services .prod-links li, .prod-links li { display: block; padding: 0; border: 0; }
+.products .prod-links, .prod-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; max-width: none; margin: 0; padding: 0; list-style: none; border: 0; }
+.products .prod-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.products .prod-links li, .prod-links li { display: block; padding: 0; border: 0; }
 .prod-links a { display: flex; flex-direction: column; gap: 16px; height: 100%; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--muted); font-size: 16px; line-height: 1.45; text-decoration: none; }
 .prod-links a:hover { border-color: var(--accent); }
 .prod-links img { display: block; width: auto; height: 56px; align-self: flex-start; }
@@ -757,5 +760,5 @@ html { scroll-padding-top: 88px; }
   .prod-shot .wide { display: none; }
   .prod-shot .tall { display: block; }
   .prod-compare > div { padding: 22px 18px; }
-  .prod-compare, .prod-body > dl, .services .prod-links { grid-template-columns: minmax(0, 1fr); }
+  .prod-compare, .prod-body > dl, .products .prod-links { grid-template-columns: minmax(0, 1fr); }
 }
