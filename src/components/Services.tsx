@@ -1,3 +1,4 @@
+import { ProductLinks } from '@/components/ProductLinks'
 import { serviceMessage, whatsappUrl } from '@/lib/whatsapp'
 
 // Os serviços ficam aqui no código (não no /admin). `examples` leva ao grupo do mesmo nome em /projetos.
@@ -49,6 +50,8 @@ export function Services({ phone, name }: { phone: string | null | undefined; na
           )
         })}
       </ul>
+      <h2 className="prod-title">Conheça os produtos</h2>
+      <ProductLinks />
     </section>
   )
 }

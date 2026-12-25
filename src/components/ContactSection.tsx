@@ -6,6 +6,10 @@ type Props = {
   /** Número escrito por extenso, ex.: "(31) 99510-0074" (ou null). */
   phone?: string | null
   email?: string | null
+  /** Página de produto: a chamada e o botão falam dele, não do diagnóstico. */
+  product?: string
+  /** Como o texto chama o negócio do cliente ("empresa", "clínica"). */
+  business?: string
 }
 
 /**
@@ -14,20 +18,21 @@ type Props = {
  * O QR é um arquivo fixo (public/qr-whatsapp.svg) do número (31) 99510-0074: se o número mudar, gere outro.
  * O id="contato" permite levar a pessoa direto para cá com o link /#contato.
  */
-export function ContactSection({ whatsapp, phone, email }: Props) {
+export function ContactSection({ whatsapp, phone, email, product, business = 'empresa' }: Props) {
   return (
     <section id="contato" className="contact-cta band band-blue" aria-labelledby="contato-titulo" data-onde="contato">
       <div className="contact-intro">
-        <h2 id="contato-titulo">Vamos conversar sobre a sua empresa?</h2>
+        <h2 id="contato-titulo">{product ? `Quer ver o ${product} na sua ${business}?` : 'Vamos conversar sobre a sua empresa?'}</h2>
         <p>
-          Tem um processo manual tomando tempo da sua equipe? Me conte em poucas linhas. Eu respondo com uma ideia de como automatizar ou
-          resolver, sem compromisso.
+          {product
+            ? `Me conte em poucas linhas o que a sua ${business} faz. Eu mostro o sistema funcionando e digo se ele serve para você, sem compromisso.`
+            : 'Tem um processo manual tomando tempo da sua equipe? Me conte em poucas linhas. Eu respondo com uma ideia de como automatizar ou resolver, sem compromisso.'}
         </p>
         {whatsapp && (
           <div className="contact-wa">
             <Button asChild size="lg" variant="whatsapp" className="btn-wa inline-flex min-h-[54px] items-center rounded-xl px-6 text-[17px] font-extrabold">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                Pedir diagnóstico grátis
+                {product ? `Quero conhecer o ${product}` : 'Pedir diagnóstico grátis'}
               </a>
             </Button>
             {phone && (

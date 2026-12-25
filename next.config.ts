@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       {
         pathname: '/marca/**',
       },
+      {
+        pathname: '/produtos/**',
+      },
     ],
   },
   webpack: (webpackConfig) => {

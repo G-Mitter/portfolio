@@ -2,8 +2,10 @@ import Link from 'next/link'
 import { getPayload } from 'payload'
 
 import config from '@/payload.config'
+import { HeaderCta } from '@/components/HeaderCta'
 import { LogoMark } from '@/components/LogoMark'
-import { diagnosticMessage, whatsappUrl } from '@/lib/whatsapp'
+import { PRODUCTS } from '@/lib/products'
+import { diagnosticMessage, productMessage, whatsappUrl } from '@/lib/whatsapp'
 
 /** Links do cabeçalho. Os #...-titulo são os ids dos títulos de cada seção da home. */
 const LINKS = [
@@ -23,7 +25,9 @@ export async function SiteHeader() {
   const profile = await getPayload({ config })
     .then((payload) => payload.findGlobal({ slug: 'profile', depth: 0 }))
     .catch(() => null)
-  const whatsapp = whatsappUrl(profile?.links?.whatsapp, diagnosticMessage(profile?.name ?? 'Guilherme'))
+  const name = profile?.name ?? 'Guilherme'
+  const phone = profile?.links?.whatsapp
+  const whatsapp = whatsappUrl(phone, diagnosticMessage(name))
 
   return (
     <header className="site-header" data-onde="menu">
@@ -36,20 +40,10 @@ export async function SiteHeader() {
             <Link key={l.href} href={l.href}>{l.label}</Link>
           ))}
         </nav>
-        <a
-          className="sh-cta"
-          href={whatsapp ?? '/#contato'}
-          {...(whatsapp ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {whatsapp ? (
-            <>
-              <span className="long">Pedir diagnóstico grátis</span>
-              <span className="short">Diagnóstico grátis</span>
-            </>
-          ) : (
-            'Contato'
-          )}
-        </a>
+        <HeaderCta
+          whatsapp={whatsapp}
+          products={PRODUCTS.map((p) => ({ path: `/${p.slug}`, name: p.name, href: whatsappUrl(phone, productMessage(name, p.name)) }))}
+        />
         <details className="sh-menu">
           <summary>Menu</summary>
           <nav aria-label="Principal (celular)">

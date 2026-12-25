@@ -3,6 +3,7 @@
  * Fica logo antes do contato. Cada pergunta usa <details>/<summary>, que o próprio
  * navegador abre e fecha (clique, toque ou Enter no teclado), sem JavaScript.
  * Os textos ficam aqui no código; para somar uma pergunta, é só incluir um item.
+ * As páginas de produto passam as próprias perguntas em `questions`.
  */
 const QUESTIONS = [
   {
@@ -31,11 +32,11 @@ const QUESTIONS = [
   },
 ]
 
-export function Faq() {
+export function Faq({ questions = QUESTIONS }: { questions?: { q: string; a: string }[] }) {
   return (
     <section className="faq band band-light" aria-labelledby="faq-titulo">
       <h2 id="faq-titulo">Perguntas frequentes</h2>
-      {QUESTIONS.map((item) => (
+      {questions.map((item) => (
         <details key={item.q}>
           <summary>{item.q}</summary>
           <p>{item.a}</p>

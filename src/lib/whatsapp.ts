@@ -58,3 +58,9 @@ export function serviceMessage(name: string, service: string): string {
   const firstName = name.split(' ')[0]
   return `Olá, ${firstName}! Vi o seu site e quero saber mais sobre ${service}.`
 }
+
+/** Mensagem do botão da página de um produto: diz o produto e deixa a pessoa completar com a empresa dela. */
+export function productMessage(name: string, product: string): string {
+  const firstName = name.split(' ')[0]
+  return `Olá, ${firstName}! Quero conhecer o ${product}. Minha empresa é: `
+}
