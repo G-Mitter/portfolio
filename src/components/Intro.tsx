@@ -23,7 +23,7 @@ export function Intro({ profile, projectCount }: { profile: Profile; projectCoun
           Menos trabalho repetido. <em>Mais tempo para vender.</em>
         </h1>
         <p className="support">
-          Eu monto robôs que trabalham no lugar da sua equipe: respondem clientes, conferem o caixa e montam relatórios sozinhos. Você não precisa
+          Eu monto robôs que tiram o trabalho repetitivo da sua equipe: respondem clientes, conferem o caixa e montam relatórios sozinhos. Você não precisa
           entender de tecnologia.
         </p>
         <div className="intro-cta">
