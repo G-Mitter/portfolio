@@ -79,6 +79,7 @@ export interface Config {
     'marketing-files': MarketingFile;
     campaigns: Campaign;
     'instagram-posts': InstagramPost;
+    'google-reviews': GoogleReview;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -99,6 +100,7 @@ export interface Config {
     'marketing-files': MarketingFilesSelect<false> | MarketingFilesSelect<true>;
     campaigns: CampaignsSelect<false> | CampaignsSelect<true>;
     'instagram-posts': InstagramPostsSelect<false> | InstagramPostsSelect<true>;
+    'google-reviews': GoogleReviewsSelect<false> | GoogleReviewsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -400,6 +402,27 @@ export interface InstagramPost {
   createdAt: string;
 }
 /**
+ * Vêm do Google sozinhas, uma vez por dia. Marque "Ocultar" nas que não quer no site e arraste para ordenar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-reviews".
+ */
+export interface GoogleReview {
+  id: number;
+  _order?: string | null;
+  oculta?: boolean | null;
+  nome?: string | null;
+  estrelas?: number | null;
+  comentario?: string | null;
+  publicadoEm?: string | null;
+  reviewId: string;
+  fotoUrl?: string | null;
+  link?: string | null;
+  atualizadoEm?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -500,6 +523,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'instagram-posts';
         value: number | InstagramPost;
+      } | null)
+    | ({
+        relationTo: 'google-reviews';
+        value: number | GoogleReview;
       } | null)
     | ({
         relationTo: 'users';
@@ -737,6 +764,24 @@ export interface InstagramPostsSelect<T extends boolean = true> {
   compartilhamentos?: T;
   respostas?: T;
   interacoes?: T;
+  atualizadoEm?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "google-reviews_select".
+ */
+export interface GoogleReviewsSelect<T extends boolean = true> {
+  _order?: T;
+  oculta?: T;
+  nome?: T;
+  estrelas?: T;
+  comentario?: T;
+  publicadoEm?: T;
+  reviewId?: T;
+  fotoUrl?: T;
+  link?: T;
   atualizadoEm?: T;
   updatedAt?: T;
   createdAt?: T;

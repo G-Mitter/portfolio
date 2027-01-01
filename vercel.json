@@ -1,6 +1,7 @@
 {
   "crons": [
     { "path": "/api/marketing-files/limpar", "schedule": "0 9 * * *" },
-    { "path": "/api/instagram-posts/sincronizar", "schedule": "0 10 * * *" }
+    { "path": "/api/instagram-posts/sincronizar", "schedule": "0 10 * * *" },
+    { "path": "/api/google-reviews/sincronizar", "schedule": "0 11 * * *" }
   ]
 }

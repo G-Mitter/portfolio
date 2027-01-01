@@ -14,6 +14,7 @@ import { RobotVideo } from '@/components/RobotVideo'
 import { Statement } from '@/components/Statement'
 import { Services } from '@/components/Services'
 import { Testimonials } from '@/components/Testimonials'
+import { reviewCutoff } from '@/lib/googleReviews'
 import { Button } from '@/components/ui/button'
 import { instagramUrl } from '@/lib/instagram'
 import { siteUrl } from '@/lib/siteUrl'
@@ -58,7 +59,7 @@ export default async function HomePage({ searchParams }: Props) {
   const { projeto: projetoParam } = await searchParams
   const payload = await getPayload({ config })
 
-  const [profile, projects, igPosts] = await Promise.all([
+  const [profile, projects, igPosts, reviews] = await Promise.all([
     payload.findGlobal({ slug: 'profile', depth: 1 }),
     payload.find({
       collection: 'projects',
@@ -75,6 +76,16 @@ export default async function HomePage({ searchParams }: Props) {
       limit: 6,
       depth: 0,
       select: { link: true, capaUrl: true },
+    }),
+    // Avaliações do Google visíveis, na ordem arrastada no /admin.
+    // O Google só deixa guardar por 30 dias: o que a rotina não renovou some do site.
+    // ponytail: mostra só as 9 primeiras; subir o limite (ou paginar) se ele quiser mais.
+    payload.find({
+      collection: 'google-reviews',
+      where: { and: [{ oculta: { not_equals: true } }, { atualizadoEm: { greater_than: reviewCutoff() } }] },
+      sort: '_order',
+      limit: 9,
+      depth: 0,
     }),
   ])
 
@@ -158,7 +169,7 @@ export default async function HomePage({ searchParams }: Props) {
       </section>
       <Services phone={profile.links?.whatsapp} name={profile.name} />
       <Process />
-      <Testimonials testimonials={profile.testimonials} />
+      <Testimonials testimonials={profile.testimonials} reviews={reviews.docs} />
       <Faq />
       <About />
       <ContactSection

@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
-import { generateKeyBetween } from 'payload/shared'
 
 import { publishedOrLoggedIn } from '../access/publishedOrLoggedIn'
+import { newOnTop } from '../hooks/newOnTop'
 import { validateHttpUrl } from '../lib/httpUrl'
 import { slugify } from '../lib/slugify'
 
@@ -39,30 +39,8 @@ export const Projects: CollectionConfig = {
         await req.payload.delete({ collection: 'likes', where: { project: { equals: id } }, req })
       },
     ],
-    beforeChange: [
-      // Por padrão o Payload coloca um documento novo no FIM da lista.
-      // Como no Instagram, queremos o post novo no TOPO: geramos um `_order`
-      // menor que o do primeiro da lista.
-      async ({ data, operation, req }) => {
-        if (operation !== 'create' || data._order) return data
-
-        const first = await req.payload.find({
-          collection: 'projects',
-          depth: 0,
-          draft: true,
-          limit: 1,
-          pagination: false,
-          req,
-          select: { _order: true },
-          sort: '_order',
-          where: { _order: { exists: true } },
-        })
-        // `_order` usa "índices fracionários": textos que sempre têm um valor entre dois outros.
-        // generateKeyBetween(null, primeiro) devolve uma chave que vem antes da primeira.
-        data._order = generateKeyBetween(null, first.docs[0]?._order ?? null)
-        return data
-      },
-    ],
+    // Como no Instagram, o post novo entra no topo.
+    beforeChange: [newOnTop],
   },
   access: {
     read: publishedOrLoggedIn,

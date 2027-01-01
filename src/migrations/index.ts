@@ -18,6 +18,7 @@ import * as migration_20261025_155904_videos_de_demonstracao from './20261025_15
 import * as migration_20261031_165422_materiais_marketing from './20261031_165422_materiais_marketing';
 import * as migration_20261122_220117_marketing_instagram_campanhas from './20261122_220117_marketing_instagram_campanhas';
 import * as migration_20261123_171340_instagram_capa from './20261123_171340_instagram_capa';
+import * as migration_20261225_170151_avaliacoes_google from './20261225_170151_avaliacoes_google';
 
 export const migrations = [
   {
@@ -118,6 +119,11 @@ export const migrations = [
   {
     up: migration_20261123_171340_instagram_capa.up,
     down: migration_20261123_171340_instagram_capa.down,
-    name: '20261123_171340_instagram_capa'
+    name: '20261123_171340_instagram_capa',
+  },
+  {
+    up: migration_20261225_170151_avaliacoes_google.up,
+    down: migration_20261225_170151_avaliacoes_google.down,
+    name: '20261225_170151_avaliacoes_google'
   },
 ];
